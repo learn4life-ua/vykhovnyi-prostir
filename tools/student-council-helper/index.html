@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Помічник студентського самоврядування для планування та підготовки заходів.">
+<title>Помічник студентського самоврядування</title>
+<style>
+:root{--green:#009846;--navy:#152731;--line:#d9e3de;--pale:#f3f7f5;--muted:#52636a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);font:16px/1.55 Arial,sans-serif;background:#fff}
+header{border-top:5px solid var(--green);border-bottom:1px solid var(--line);padding:18px max(20px,calc((100vw - 1120px)/2));font-weight:700}
+a{color:var(--green);text-underline-offset:4px}
+header a{color:inherit}
+main{max-width:1120px;margin:auto;padding:42px 22px 72px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:0 0 14px}
+h2{font-size:23px;line-height:1.25;margin:0 0 10px}
+p{color:var(--muted);margin:0 0 18px}
+.intro{max-width:900px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.panel{min-width:0;border:1px solid var(--line);padding:24px}
+.fields{display:grid;gap:16px}
+.fields label{display:grid;gap:6px;font-weight:700;font-size:14px;min-width:0}
+input,select,textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #adbbb5;background:#fff;color:var(--navy);font:inherit;line-height:1.45}
+textarea{min-height:92px;resize:vertical}
+fieldset{border:1px solid var(--line);display:grid;gap:10px;padding:13px 15px;margin:0}
+legend{font-size:14px;font-weight:700;padding:0 4px}
+.choice{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--navy)}
+.choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--green);margin:2px 0 0}
+.hint,.note{font-size:14px;font-weight:400;color:var(--muted)}
+.hint{line-height:1.45}
+.output{align-self:start;background:var(--pale);border-top:4px solid var(--green)}
+#result{height:500px;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.button{border:0;background:var(--green);color:white;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer}
+.button:hover{background:var(--navy)}
+.secondary{background:var(--navy)}
+.status{min-height:1.5em;margin:10px 0 0;font-size:14px}
+.note{margin-top:16px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.panel{padding:19px}}
+@media(max-width:500px){main{padding:30px 16px 48px}header{padding:15px 16px}.panel{padding:16px}#result{height:420px}.actions .button{width:100%}}
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Виховний простір коледжу</a></header>
+<main>
+<div class="intro">
+<h1>Помічник студентського самоврядування</h1>
+<p>Сформуйте запит для планування та підготовки студентського заходу. Помічник допоможе продумати програму, розподілити завдання, скласти план підготовки, підготувати потрібні тексти й оцінити ресурси. Заповніть відомі поля - решту можна залишити порожніми. Готовий запит скопіюйте в обраний текстовий ШІ. Дані залишаються у вашому браузері й не надсилаються цією сторінкою.</p>
+</div>
+<div class="grid">
+<form class="panel fields" id="form" autocomplete="off">
+<label>Етап роботи
+<select id="stage">
+<option value="idea">Маємо задум і плануємо захід</option>
+<option value="draft">Є попередній план, потрібно його допрацювати</option>
+</select>
+</label>
+<label>Назва або тема заходу
+<input id="topic" placeholder="Наприклад, благодійний ярмарок або День студентського самоврядування">
+<span class="hint">Якщо остаточної назви ще немає, опишіть ідею своїми словами.</span>
+</label>
+<label>Формат заходу
+<select id="format">
+<option value="">Оберіть формат або залиште поле порожнім</option>
+<option>Зустріч</option><option>Тренінг або майстер-клас</option><option>Квест чи гра</option>
+<option>Конкурс</option><option>Концерт або творча подія</option><option>Ярмарок або благодійна акція</option>
+<option>Спортивний захід</option><option>Форум чи дискусія</option><option>Інший формат</option>
+</select>
+</label>
+<label>Мета і користь для студентів
+<textarea id="purpose" placeholder="Для чого проводимо захід? Що має змінитися або що учасники мають отримати?"></textarea>
+</label>
+<label>Хто буде учасниками
+<input id="audience" placeholder="Наприклад, студенти коледжу, першокурсники, команди груп">
+</label>
+<label>Орієнтовна кількість учасників
+<input id="count" placeholder="Наприклад, 40-60 осіб">
+</label>
+<label>Дата або бажаний період
+<input id="date" placeholder="Можна вказати приблизно або залишити порожнім">
+</label>
+<label>Тривалість і місце проведення
+<input id="place" placeholder="Наприклад, до 2 годин, актова зала">
+</label>
+<label>Очний чи онлайн формат
+<select id="participation">
+<option value="">Не визначено</option><option>Очний</option><option>Онлайн</option><option>Змішаний</option>
+</select>
+</label>
+<label>Організатори та можливі партнери
+<textarea id="team" placeholder="Студентська рада, волонтерський загін, куратори, партнерські організації"></textarea>
+</label>
+<label>Що вже відомо про програму або активності
+<textarea id="ideas" placeholder="Ідеї, виступи, завдання, правила, запрошені гості чи інші побажання"></textarea>
+</label>
+<label>Ресурси та бюджет
+<textarea id="resources" placeholder="Що вже є, що потрібно знайти або придбати. Якщо бюджет невідомий, так і зазначте."></textarea>
+</label>
+<label>Важливі умови
+<textarea id="conditions" placeholder="Доступність, безпека, збір коштів, погодження, обладнання або інші обмеження"></textarea>
+</label>
+<fieldset>
+<legend>Що підготувати</legend>
+<label class="choice"><input type="checkbox" name="deliverable" value="event-plan" checked> План заходу з послідовністю етапів і таймінгом</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="tasks" checked> План підготовки з термінами та відповідальними</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="roles" checked> Розподіл ролей між організаторами</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="budget"> Перелік ресурсів і шаблон бюджету</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="announcement"> Текст анонсу для сайту або соцмереж</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="host-script"> Сценарний план або слова ведучих</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="checklist"> Фінальний чекліст організатора</label>
+<label class="choice"><input type="checkbox" name="deliverable" value="feedback"> Коротка форма зворотного зв’язку для учасників</label>
+</fieldset>
+</form>
+<section class="panel output">
+<h2>Готовий запит для планування</h2>
+<p>Перевірте запит, скопіюйте його й передайте текстовому ШІ.</p>
+<textarea id="result" readonly aria-label="Готовий запит для планування заходу"></textarea>
+<div class="actions">
+<button class="button" id="copy" type="button">Скопіювати запит</button>
+<button class="button secondary" id="download" type="button">Зберегти запит .txt</button>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="note">Перед затвердженням перевірте факти, бюджет, безпеку, доступність участі та відповідність плану реальним можливостям організаторів. Не вносьте в запит приватні дані учасників.</p>
+</section>
+</div>
+</main>
+<script>
+const fields=[
+ ['Назва або тема заходу','topic'],['Формат заходу','format'],['Мета і користь для студентів','purpose'],
+ ['Учасники','audience'],['Орієнтовна кількість','count'],['Дата або період','date'],
+ ['Тривалість і місце','place'],['Формат участі','participation'],['Організатори та партнери','team'],
+ ['Ідеї щодо програми','ideas'],['Ресурси та бюджет','resources'],['Важливі умови','conditions']
+];
+const labels={
+ 'event-plan':'План заходу з послідовністю етапів і таймінгом',
+ 'tasks':'План підготовки з термінами та відповідальними',
+ 'roles':'Розподіл ролей між організаторами',
+ 'budget':'Перелік ресурсів і шаблон бюджету',
+ 'announcement':'Текст анонсу для сайту або соцмереж',
+ 'host-script':'Сценарний план або слова ведучих',
+ 'checklist':'Фінальний чекліст організатора',
+ 'feedback':'Коротка форма зворотного зв’язку для учасників'
+};
+const form=document.querySelector('#form'),result=document.querySelector('#result'),status=document.querySelector('#status');
+function update(){
+ const stage=document.querySelector('#stage').value;
+ let prompt='Ти - помічник студентського самоврядування ВСП «Аграрно-економічний фаховий коледж ПДАУ». Допоможи студентській команді підготувати реалістичний і зрозумілий план заходу. Пиши українською, конкретно й доброзичливо. Не використовуй довге тире. Не вигадуй підтверджені факти, домовленості, імена, ціни, контакти, дозволи чи наявні ресурси. Якщо для якісного плану бракує важливих даних, спершу постав не більше п’яти коротких уточнювальних запитань; якщо даних достатньо, одразу підготуй результат. Позначай пропозиції як пропозиції, а невідомі дані залишай полями для заповнення.';
+ prompt+='\n\nЕтап роботи: '+(stage==='idea'?'є задум, плануємо захід':'є попередній план, його потрібно допрацювати')+'.';
+ for(const pair of fields){const val=document.querySelector('#'+pair[1]).value.trim();if(val)prompt+='\n'+pair[0]+': '+val;}
+ const selected=[...form.querySelectorAll('input[name="deliverable"]:checked')].map(x=>labels[x.value]);
+ if(selected.length){prompt+='\n\nПідготуй такі матеріали:\n- '+selected.join('\n- ')+'.';}
+ prompt+='\n\nВимоги до результату:\n1. Почни з короткої концепції: робоча назва, мета, аудиторія та очікувана користь. Не підмінюй мету гаслом.\n2. Побудуй послідовну програму з орієнтовним часом кожного етапу. Загальна тривалість має відповідати наданим даним; якщо тривалість невідома, запропонуй реалістичний варіант і познач його як пропозицію.\n3. Склади підготовчий план у таблиці: завдання, відповідальний/роль, термін, статус або примітка. Не призначай конкретних людей, якщо їх не названо.\n4. Розподіли обов’язки між організаторами так, щоб не дублювати роботу. Додай координацію, комунікацію, технічну підготовку, зустріч учасників і завершення заходу лише коли це доречно.\n5. Для бюджету не вигадуй суми. Зроби порожній шаблон із категоріями витрат, кількістю, ціною, сумою та джерелом покриття; окремо вкажи можливі безкоштовні ресурси лише як ідеї для перевірки.\n6. Передбач безпечну й доступну участь: відповідне приміщення або онлайн-доступ, зрозумілі правила, необхідні погодження та план дій у разі зміни обставин. Не вигадуй внутрішніх правил закладу.\n7. Якщо готуєш анонс чи сценарний план, використовуй лише надані факти. Невідомі дату, місце, реєстраційне посилання та контакти залиш у квадратних дужках для заповнення.\n8. Заверши коротким переліком рішень, які організаторам потрібно погодити перед запуском заходу.\n\nСпершу постав уточнювальні запитання, якщо без відповіді на них легко помилитися з масштабом або змістом події. Не подавай запропонований план як уже затверджений.';
+ result.value=prompt;
+}
+form.addEventListener('input',()=>{update();status.textContent=''});
+form.addEventListener('change',()=>{update();status.textContent=''});
+update();
+async function copyPrompt(){
+ let copied=false;
+ if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(result.value);copied=true}catch{}}
+ if(!copied){result.focus();result.select();result.setSelectionRange(0,result.value.length);try{copied=document.execCommand('copy')}catch{}}
+ status.textContent=copied?'Запит скопійовано. Вставте його в обраний ШІ.':'Автоматичне копіювання недоступне. Запит виділено - натисніть Ctrl+C або збережіть його у файл.';
+}
+document.querySelector('#copy').addEventListener('click',copyPrompt);
+document.querySelector('#download').addEventListener('click',()=>{
+ const blob=new Blob(['\uFEFF',result.value],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Запит_для_планування_студентського_заходу.txt';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ status.textContent='Файл запиту підготовлено до завантаження.';
+});
+</script>
+</body>
+</html>
