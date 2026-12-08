@@ -62,8 +62,26 @@ legend{font-size:14px;font-weight:700;padding:0 4px}
 <input id="topic" placeholder="Наприклад, благодійний ярмарок або День студентського самоврядування">
 <span class="hint">Якщо назва ще не визначена, коротко опишіть задум.</span>
 </label>
-<label>Напрям або змістовий акцент
-<input id="direction" placeholder="Наприклад, волонтерство, громадянська активність, культура, здоров’я">
+<label>Напрям заходу (за потреби)
+<select id="direction" aria-controls="direction-details-label">
+<option value="">Не визначено - можна залишити порожнім</option>
+<option>Громадянська активність і лідерство</option>
+<option>Національно-патріотичне виховання</option>
+<option>Волонтерство та благодійність</option>
+<option>Культурно-мистецька діяльність</option>
+<option>Спортивно-оздоровча діяльність</option>
+<option>Екологічна діяльність</option>
+<option>Освітня та інтелектуальна діяльність</option>
+<option>Професійна орієнтація та кар’єрний розвиток</option>
+<option>Підтримка студентів і добробут</option>
+<option>Інформаційна та медійна діяльність</option>
+<option value="mixed">Поєднання кількох напрямів</option>
+<option value="other">Інший напрям</option>
+</select>
+<span class="hint">Напрям можна не обирати. Якщо напрямів кілька або потрібного варіанта немає, уточніть це нижче.</span>
+</label>
+<label id="direction-details-label" class="hidden">Уточнення напряму
+<input id="direction-details" placeholder="Напишіть напрям або перелічіть кілька">
 </label>
 <label>Форма проведення
 <select id="format">
@@ -145,7 +163,7 @@ legend{font-size:14px;font-weight:700;padding:0 4px}
 </main>
 <script>
 const fields=[
- ['Тема або робоча назва','topic'],['Напрям або змістовий акцент','direction'],['Форма проведення','format'],
+ ['Тема або робоча назва','topic'],['Напрям або змістовий акцент','direction'],['Уточнення напряму','direction-details'],['Форма проведення','format'],
  ['Мета або задум','purpose'],['Учасники','audience'],['Вік і кількість учасників','count'],
  ['Дата, період і тривалість','date'],['Місце та формат участі','place'],
  ['Організатори, розробники, партнери','team'],['Компетентності','competencies'],
@@ -161,6 +179,8 @@ const deliverables={
 };
 const form=document.querySelector('#form'),result=document.querySelector('#result'),status=document.querySelector('#status');
 function update(){
+ const direction=document.querySelector('#direction').value;
+ document.querySelector('#direction-details-label').classList.toggle('hidden',direction!=='mixed'&&direction!=='other');
  const held=document.querySelector('#stage').value==='held';
  document.querySelector('#held-fields').classList.toggle('hidden',!held);
  document.querySelector('#content-label').querySelector('.hint').textContent=held
