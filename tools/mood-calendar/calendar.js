@@ -2,6 +2,7 @@
 'use strict';
 const START='2026-12-24', END='2027-12-31', UNIT=86400000;
 const DATA=window.MOOD_CARDS_DATA;
+const revisedArt=new Set(["f24","ua_extra_lantern","d20270226","d20270503","d20270509","d20270518","d20270624","d20270628","d20270810","d20270930","d20271231"]);
 const params=new URLSearchParams(location.search);
 const embed=params.get('embed')==='1';
 const link='https://learn4life-ua.github.io/vykhovnyi-prostir/tools/mood-calendar/';
@@ -35,7 +36,7 @@ function season(y,m){return y===2026?['святкові дні','festive'] : m==
 function getCard(iso){
  const d=parse(iso),m=d.getUTCMonth(),y=d.getUTCFullYear(),card=DATA[iso];
  if(!card||!/^[-a-zA-Z0-9_]+$/.test(card.art))throw Error('Неповна картка: '+iso);
- return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp',palette:palettes[card.palette]||palettes[season(y,m)[1]]};
+ return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp'+(revisedArt.has(card.art)?'?v=20261223-4':''),palette:palettes[card.palette]||palettes[season(y,m)[1]]};
 }
 const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const preview=params.get('preview');
