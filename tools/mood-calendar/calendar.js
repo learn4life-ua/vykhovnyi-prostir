@@ -36,7 +36,7 @@ function season(y,m){return y===2026?['святкові дні','festive'] : m==
 function getCard(iso){
  const d=parse(iso),m=d.getUTCMonth(),y=d.getUTCFullYear(),card=DATA[iso];
  if(!card||!/^[-a-zA-Z0-9_]+$/.test(card.art))throw Error('Неповна картка: '+iso);
- return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp'+(revisedArt.has(card.art)?'?v=20261223-4':''),palette:palettes[card.palette]||palettes[season(y,m)[1]]};
+ return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp'+(card.art==='d20271231'?'?v=20261223-5':revisedArt.has(card.art)?'?v=20261223-4':''),palette:palettes[card.palette]||palettes[season(y,m)[1]]};
 }
 const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const preview=params.get('preview');
