@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Календар гарного настрою 2027 • Цифровий виховний простір</title>
-<meta name="description" content="365 теплих думок і маленьких ідей на кожен день 2027 року. Авторський календар Цифрового виховного простору коледжу.">
+<meta name="description" content="365 теплих думок і маленьких ідей на кожен день 2027 року, а також 8 святкових карток з 24 грудня 2026 року. Авторський календар Цифрового виховного простору коледжу.">
 <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -18,13 +18,13 @@ body.embed{background:transparent}body.embed header.site,body.embed .intro,body.
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="../../"><img class="brand-logo" src="../../assets/brand/logo-horizontal-inverse.svg" alt="Цифровий виховний простір"></a><a class="back" href="https://vykhovna.agrokoledg.poltava.ua/">← До сайту коледжу</a></div></header>
-<main class="wrap"><div class="intro"><div><p class="eyebrow">365 маленьких кроків</p><h1>Календар гарного <span>настрою</span> 2027</h1></div><p class="lead">Одна тепла думка та невелика ідея на день. Без поспіху, обов’язкових завдань чи оцінок. Просто хвилина уваги до себе.</p></div>
+<header class="site"><div class="wrap"><a class="brand" href="../../"><img class="brand-logo" src="../../assets/brand/logo-horizontal-inverse.svg" alt="Цифровий виховний простір"></a><a class="back" href="https://vykhovna.agrokoledg.poltava.ua/">← До виховного простору</a></div></header>
+<main class="wrap"><div class="intro"><div><p class="eyebrow">365 маленьких кроків + 8 святкових днів</p><h1>Календар гарного <span>настрою</span> 2027</h1></div><p class="lead">Одна тепла думка та невелика ідея на день. Без поспіху, обов’язкових завдань чи оцінок. Просто хвилина уваги до себе.</p></div>
 <div class="stage"><section class="sheet" aria-label="Картка дня"><div id="preview" class="preview" hidden></div><div class="binding" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-<article id="card" class="card" aria-live="polite"><div id="art" class="art" aria-hidden="true"></div><div class="dayline"><span id="seasonLabel">Зима</span><span>•</span><span class="year">2027</span></div><div class="dateblock"><span class="daynum" id="dayNum">01</span><div class="datewords"><b id="monthText">січня</b><span id="weekday">п’ятниця</span></div></div><p class="quote" id="quote">Завантаження картки…</p><div class="prompt"><span class="prompt-label">Маленька ідея дня</span><span id="action"></span></div><div class="card-foot"><span>Цифровий виховний простір</span><span id="dayIndex"></span></div></article>
+<article id="card" class="card" aria-live="polite"><div id="art" class="art" aria-hidden="true"></div><div class="dayline"><span id="seasonLabel">Зима</span><span>•</span><span class="year" id="cardYear">2026</span></div><div class="dateblock"><span class="daynum" id="dayNum">01</span><div class="datewords"><b id="monthText">січня</b><span id="weekday">п’ятниця</span></div></div><p class="quote" id="quote">Завантаження картки…</p><div class="prompt"><span class="prompt-label">Маленька ідея дня</span><span id="action"></span></div><div class="card-foot"><span>Цифровий виховний простір</span><span id="dayIndex"></span></div></article>
 <div class="controls"><button class="btn icon navday" id="prev" aria-label="Попередній день">←</button><button class="btn icon navday" id="next" aria-label="Наступний день">→</button><button class="btn navday" id="today">Сьогодні</button><span class="spacer"></span><button class="btn" id="copy">Скопіювати</button><button class="btn primary" id="download">Зберегти PNG</button><a class="btn primary embed-only" href="./" target="_blank" rel="noopener">Весь календар ↗</a></div><div id="status" class="status" role="status"></div><div id="copyhint" role="status" class="copyhint"></div></section>
 <aside class="side" aria-label="Календар дат"><h2>Мандрівка роком</h2><p class="explain">Кожен новий день відкриває свою картку. До попередніх можна повернутися будь-коли.</p><div class="monthnav"><button class="btn icon" id="monthPrev" aria-label="Попередній місяць">‹</button><select id="monthSelect" aria-label="Обрати місяць"></select><button class="btn icon" id="monthNext" aria-label="Наступний місяць">›</button></div><div class="week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div><div class="grid" id="grid" aria-label="Дні місяця"></div><div class="legend"><span><i class="dot"></i> Відкриті дні</span><span><i class="dot lock"></i> Ще не настав час</span></div><div class="progress-line" aria-hidden="true"><i id="progress"></i></div><p class="count" id="progressText"></p><div class="note"><p>Картки створені для щоденної підтримки, а не для діагностики. Виконувати ідеї необов’язково.</p><p>Особисті дані не збираються, реєстрація не потрібна.</p><a href="https://vykhovna.agrokoledg.poltava.ua/">Цифровий виховний простір ↗</a></div></aside></div></main>
-<footer class="site"><div class="wrap foot"><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span><span>Авторський календар • 2027</span></div></footer>
+<footer class="site"><div class="wrap foot"><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span><span>Авторський календар • 2026–2027</span></div></footer>
 <noscript><p style="padding:12px">Для відкриття щоденної картки потрібно увімкнути JavaScript.</p></noscript>
 <script src="cards.js"></script>
 <script>
@@ -38,52 +38,129 @@ seasons=[
 {label:'Весна',color:'#32684a',soft:'#dfeee1',light:'#f4faf2',bud:'#e7ac9c',art:'#4d855c',art2:'#93bf91'},
 {label:'Літо',color:'#785922',soft:'#f5edcb',light:'#fffaf0',bud:'#d59c21',art:'#937c34',art2:'#d8be71'},
 {label:'Осінь',color:'#8a4e37',soft:'#f4e4d8',light:'#fff8f1',bud:'#d7a449',art:'#b8754c',art2:'#dbac91'}];
-const dates=window.MOOD_CARDS; if(!Array.isArray(dates)||dates.length!==365)throw new Error('Не знайдено картки');
-const utc=(m,d)=>Date.UTC(Y,m,d), start=utc(0,1), last=utc(11,31), unit=86400000;
-const kMonth=i=>new Date(start+i*unit).getUTCMonth(), kDay=i=>new Date(start+i*unit).getUTCDate();
+const festive=[{"date":"2026-12-24","quote":"Нехай Святвечір принесе хоча б одну мить тепла, спокою й відчуття підтримки.","action":"Надішли тепле побажання людині, яку сьогодні хочеться згадати."},{"date":"2026-12-25","quote":"Різдвяне світло - у маленьких добрих вчинках, увазі й підтримці одне одного.","action":"Зроби сьогодні щось добре для себе або близької людини."},{"date":"2026-12-26","quote":"Свята не мають бути наповнені справами щохвилини. Можна просто насолодитися затишком.","action":"Зігрійся улюбленим напоєм і побудь кілька хвилин у спокої."},{"date":"2026-12-27","quote":"Найцінніші подарунки не завжди можна загорнути у папір. Час, турбота і щире слово важать багато.","action":"Подякуй за один маленький вчинок, який зробив цей рік теплішим."},{"date":"2026-12-28","quote":"Рік не обов’язково підсумовувати списком досягнень. У ньому були й важливі маленькі моменти.","action":"Запиши один спогад, який хочеш узяти з собою у новий рік."},{"date":"2026-12-29","quote":"Навіть серед зимової тиші можна знаходити маленькі приводи для радості.","action":"Поміть цікаву зимову деталь за вікном або переглянь улюблене фото."},{"date":"2026-12-30","quote":"Мрії не мають дедлайну. Нехай у планах нового року буде місце для того, що радує саме тебе.","action":"Подумай про одну приємну справу, яку хотілося б здійснити."},{"date":"2026-12-31","quote":"Нехай новий рік принесе мир, безпеку, добрі зустрічі й більше часу для того, що важливе.","action":"Побажай собі і близьким того, чого найбільше потребуєте."}];
+const annual=window.MOOD_CARDS; if(!Array.isArray(annual)||annual.length!==365)throw new Error('Не знайдено картки');
+const dates=festive.concat(annual.map(d=>d.date==='2027-09-08'?{...d,quote:'Не потрібно знати все з першого заняття.'}:d));
+const utc=(m,d)=>Date.UTC(2026,11+m,d), start=utc(0,24), unit=86400000, TOTAL=dates.length;
+const kMonth=i=>new Date(start+i*unit).getUTCMonth(), kDay=i=>new Date(start+i*unit).getUTCDate(),kYear=i=>new Date(start+i*unit).getUTCFullYear(),monthIndex=i=>kYear(i)===2026?0:kMonth(i)+1;
+const monthNames=['Грудень 2026',...names.map(n=>n+' 2027')];
 const fmt=new Intl.DateTimeFormat('uk-UA',{weekday:'long',timeZone:'UTC'});
 function todayKyiv(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());const n=type=>Number(p.find(x=>x.type===type).value);return Date.UTC(n('year'),n('month')-1,n('day'));}
-let actual=todayKyiv(), openCount=Math.max(0,Math.min(365,Math.floor((actual-start)/unit)+1)), selected=Math.max(0,openCount-1), currentMonth=kMonth(selected);
+let actual=todayKyiv(), openCount=Math.max(0,Math.min(TOTAL,Math.floor((actual-start)/unit)+1)), selected=Math.max(0,openCount-1), currentMonth=monthIndex(selected);
 const seasonFor=m=>m===11||m<2?0:m<5?1:m<8?2:3;
-function artSVG(i,s){
- const shift=i%19, rotate=(i%9-4)*2,
- leaf=(x,y,r,fill)=>'<path d="M0 0 Q-22 -30 0 -54 Q22 -30 0 0Z" transform="translate('+x+' '+y+') rotate('+r+')" fill="'+fill+'" opacity=".91"/>';
- let parts='<circle cx="178" cy="69" r="42" fill="'+s.bud+'" opacity=".36"/><circle cx="128" cy="40" r="7" fill="'+s.bud+'"/><circle cx="211" cy="132" r="4" fill="'+s.art+'" opacity=".55"/><path d="M90 190 Q155 140 176 58 M134 155 Q101 128 100 97 M154 121 Q191 109 208 90" fill="none" stroke="'+s.art+'" stroke-width="3.5" stroke-linecap="round"/>';
- const t=seasonFor(kMonth(i));
- if(t===0){for(let j=0;j<6;j++){const x=111+j*10,y=175-j*19;parts+=leaf(x,y,-62-j*3,s.art2)+leaf(x+7,y-3,56+j*4,s.art)}parts+='<g stroke="'+s.art+'" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M209 42v28m-14-14h28m-24-10 20 20m-20 0 20-20M61 98v20m-10-10h20m-17-7 14 14m-14 0 14-14"/></g>'}
- else if(t===1){parts+=leaf(126,165,-56,s.art2)+leaf(140,145,48,s.art)+leaf(158,108,-45,s.art2);for(const [x,y] of [[176,58],[100,97],[208,90]]){for(let j=0;j<5;j++){let r=j*72;parts+='<ellipse cx="0" cy="-12" rx="9" ry="13" fill="'+s.bud+'" transform="translate('+x+' '+y+') rotate('+r+')"/>'}parts+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff1af"/>';}}
- else if(t===2){parts+=leaf(123,165,-63,s.art2)+leaf(146,140,56,s.art)+leaf(157,103,-44,s.art2);for(const [x,y] of [[176,58],[100,97],[208,90]]){for(let j=0;j<9;j++)parts+='<ellipse cx="0" cy="-15" rx="5" ry="15" fill="'+s.bud+'" transform="translate('+x+' '+y+') rotate('+j*40+')"/>';parts+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+s.art+'"/>';}}
- else{parts+=leaf(120,175,-66,s.art2)+leaf(137,150,48,s.art)+leaf(148,128,-54,s.bud)+leaf(166,93,35,s.art2)+leaf(100,109,-20,s.art)+leaf(209,101,60,s.bud);parts+='<path d="M47 136q17-10 25 5M203 155q18-10 31 5" fill="none" stroke="'+s.art2+'" stroke-width="3" stroke-linecap="round"/>'}
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 210" width="100%" height="100%" role="presentation"><g transform="translate('+shift+' 0) rotate('+rotate+' 145 110)">'+parts+'</g></svg>';
+const festiveMotifs=['candle','christmasStar','mug','gift','notebook','snowman','lantern','fireworks'];
+const themes=[
+ ['music',/музик|пісн|композиці|подкаст|звуків|жанру/i],
+ ['book',/книж|читати|статтю|матеріал про|читай|прочитай/i],
+ ['camera',/фото|знімок|кадр|фотограф/i],
+ ['mug',/чашк|чай|напій|кавою|чаю/i],
+ ['sky',/небо|хмар|небі|неба|небом/i],
+ ['sunrise',/сонячн|ранк|вечірнє світло|світло і тіні|світл[аое] у вікні/i],
+ ['flower',/квітк|квіт[іа]в|квітами|квіти|крону|рослин/i],
+ ['leaf',/листя|зелень|зеленого|осінн[іяі]х відтінк|дерев|крон/i],
+ ['umbrella',/дощ|похмур|погода/i],
+ ['window',/вікн|затишн|куточок|свого простору/i],
+ ['walk',/прогул|пройдися|маршрут|надворі|рух|активність/i],
+ ['pencil',/малюн|намалюй|ескіз|олів|візерун|орнамент|кольор/i],
+ ['notebook',/запиши|занотуй|список|нотатк|план|запитання|запасний варіант/i],
+ ['chat',/розмов|зателефон|дзвін|співрозмов|повідомлен|запитай|поговор|думк/i],
+ ['heart',/підтрим|подяку|добр|вдячн|близьк|допомог|турбот|друж|комплімент|людин/i],
+ ['clock',/перерв|пауза|паузу|відпоч|поспіх|втом|часу|хвилин/i],
+ ['bulb',/іде|цікав|дізнайся|новий спосіб|творч|нове|навч|знан|питання/i],
+ ['home',/домашн|приготу|страв|побут|дім|дому|тепл[ао] річ/i],
+ ['gift',/подар|святков|свято|привітан/i]
+];
+function motifFor(i){
+ if(i<8)return festiveMotifs[i];const d=dates[i],m=kMonth(i);
+ if(i===8)return 'sunrise';if(d.date==='2027-12-25')return 'christmasStar';if(d.date==='2027-12-31')return 'fireworks';
+ const matches=themes.filter(([,re])=>re.test(d.action));if(matches.length)return matches[0][0];
+ const quoteMatches=themes.filter(([,re])=>re.test(d.quote));if(quoteMatches.length)return quoteMatches[0][0];
+ const fallback=[['fir','snowman','mitten','lantern','snowflake'],['blossom','bird','watering','butterfly'],['sunrise','butterfly','lemon','sky'],['maple','acorn','umbrella','lantern']][seasonFor(m)];return fallback[(kDay(i)-1)%fallback.length];
 }
-function dateLabel(i){return kDay(i)+' '+gen[kMonth(i)]+' 2027';}
+function artSVG(i,s){
+ const season=seasonFor(kMonth(i)), motif=motifFor(i), ink=s.color, t=s.art, pale=s.art2, gold=s.bud, white='#fffdf9';
+ const line=(p,c=ink,w=3)=>'<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const shape=(p,f,c=ink,w=2.4)=>'<path d="'+p+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const circle=(x,y,r,f,c='none',w=2.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const rect=(x,y,w,h,rx,f,c=ink,sw=2.4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'"/>';
+ const ell=(x,y,rx,ry,f,r=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" transform="rotate('+r+' '+x+' '+y+')"/>';
+ const star=(x,y,r,c=gold)=>shape('M'+x+' '+(y-r)+'L'+(x+r*.24)+' '+(y-r*.24)+'L'+(x+r)+' '+y+'L'+(x+r*.24)+' '+(y+r*.24)+'L'+x+' '+(y+r)+'L'+(x-r*.24)+' '+(y+r*.24)+'L'+(x-r)+' '+y+'L'+(x-r*.24)+' '+(y-r*.24)+'Z',c,c,1);
+ const snow=(x,y,r,c=pale)=>{let a='';for(let k=0;k<3;k++){let v=k*Math.PI/3,dx=Math.cos(v)*r,dy=Math.sin(v)*r;a+=line('M'+(x-dx)+' '+(y-dy)+'L'+(x+dx)+' '+(y+dy),c,2)}return a;};
+ const branch=(x,y,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+line('M0 38Q5 18 14 0',t,3)+line('M5 27l-10 -8M8 19l-5 -10M11 14l13 -6M6 25l13 -3',t,2.4)+'</g>';
+ const flower=(x,y,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+Array.from({length:5},(_,j)=>'<ellipse cx="0" cy="-13" rx="9" ry="14" fill="'+gold+'" transform="rotate('+j*72+')"/>').join('')+circle(0,0,7,white,t,1.8)+'</g>';
+ const cloud=(x,y,f=white)=>'<g transform="translate('+x+' '+y+')">'+shape('M-39 15Q-43 -2 -26 -8Q-19 -31 5 -21Q20 -23 29 -8Q46 -7 43 13Q41 21 26 22H-27Q-38 22 -39 15Z',f,t)+'</g>';
+ const heart=(x,y,f=gold)=>'<g transform="translate('+x+' '+y+')">'+shape('M0 23C-6 17 -31 -1 -28 -14C-25 -28 -8 -31 0 -17C8 -31 25 -28 28 -14C31 -1 6 17 0 23Z',f,ink)+'</g>';
+ let bg=circle(153+i%9,88+i%7,75,s.soft)+circle(57+i%11,34+i%6,4,pale)+circle(208,146+i%9,4,gold), fg='';
+ // Recognizable small details anchored to the actual season, without covering the central illustration.
+ if(season===0)bg+=snow(205,34,14)+snow(58,64,10)+snow(214,116,7)+shape('M36 172Q87 162 117 173Q173 185 222 172L222 179H36Z',white,'none',0);
+ if(season===1)bg+=flower(59,48,.48)+branch(211,131,-14)+circle(206,52,5,gold);
+ if(season===2)bg+=star(58,49,11,gold)+circle(209,46,5,pale)+line('M42 179Q120 166 217 179',pale,2);
+ if(season===3)bg+=branch(60,43,-34)+shape('M204 144Q223 128 229 142Q222 160 204 151Z',gold,t,1.6)+circle(52,150,4,pale);
+ switch(motif){
+ case 'candle':fg=rect(97,91,57,78,9,white)+rect(100,105,51,61,5,'#f8e8c0','none',0)+shape('M126 88C96 71 122 59 127 42C131 60 154 72 126 88Z',gold,ink)+line('M126 91v-10')+line('M79 172H171',t,3)+branch(87,139,-75)+branch(160,139,65)+star(169,61,15);break;
+ case 'christmasStar':fg=shape('M125 38L139 76L178 61L155 93L193 112L153 117L169 156L137 137L125 177L112 137L81 156L96 117L56 112L95 93L72 61L112 76Z',gold,ink,2.8)+circle(125,110,26,white,t)+star(125,110,18,t)+line('M125 38V22',t,2)+line('M125 177v14',t,2);break;
+ case 'mug':fg=shape('M167 93Q200 91 194 118Q190 139 167 136L166 124Q182 126 182 112Q181 104 168 105Z',pale,ink)+shape('M79 86H173L165 150Q162 163 148 163H105Q91 163 88 150Z',white,ink)+ell(126,87,47,9,t)+line('M71 172h112',ink,2.5)+line('M105 71Q94 57 111 43M128 71Q116 54 134 37M150 71Q141 61 153 51',t,3)+heart(128,124,gold);fg=fg.replace('translate(128 124)','translate(128 124) scale(.54)');break;
+ case 'gift':fg=rect(80,100,94,67,6,white)+rect(73,83,108,22,5,pale)+rect(117,83,20,84,1,gold,ink)+shape('M126 82Q86 86 85 63Q89 44 107 60Q119 70 126 82Z',gold,ink)+shape('M126 82Q166 86 167 63Q164 44 145 60Q133 70 126 82Z',gold,ink)+star(186,57,13);break;
+ case 'notebook':fg=rect(78,51,101,121,10,pale)+rect(88,51,83,121,8,white)+line('M103 53v118',t,2)+line('M112 85h43M112 103h43M112 121h31M112 139h35',pale,2.4)+shape('M165 149l38-77 9 5-38 77-14 10Z',gold,ink,2.2)+line('M165 149l9 5',ink,2);break;
+ case 'snowman':fg=circle(128,132,40,white,t)+circle(128,72,28,white,t)+shape('M99 49h58v-8h-12V24h-34v17H99Z',ink,ink)+circle(119,68,2.5,ink)+circle(137,68,2.5,ink)+shape('M128 73l18 5-18 4Z',gold,ink,1)+line('M117 84q11 8 22 0',t,2)+shape('M101 98q26 8 52 0l-1 12q-27 7-51-1Z',gold,ink)+shape('M145 108l-7 36 12 3 8-37Z',gold,ink)+circle(125,132,3,ink)+circle(125,148,3,ink)+line('M91 125L63 98m5 5-14-3m10-1-2-13M165 125l26-27m-3 4 12-3m-9 1 2-14',t,2.8);break;
+ case 'lantern':fg=shape('M92 76L109 58H143L160 76L151 159Q151 169 141 169H111Q101 169 101 159Z',white,ink)+line('M94 80h63M100 151h53M111 82v69M141 82v69',t,2.6)+shape('M126 142C110 130 122 114 126 104C131 118 145 132 126 142Z',gold,ink,1.8)+line('M113 58V42q13-19 26 0v16',ink,3)+star(177,65,9);break;
+ case 'fireworks':fg=circle(129,111,50,white,t)+line('M129 111V80M129 111l-8-24',ink,4)+circle(129,111,5,gold)+line('M129 66v8M129 148v8M84 111h8M166 111h8',t,2.5)+star(64,71,14)+star(192,50,21)+star(200,140,14)+line('M184 87l14-10M57 120l-15 8M90 43l-6-14',t,2.5);break;
+ case 'sunrise':fg=circle(150,86,35,gold,'none',0)+shape('M47 149L101 82L148 141L185 103L226 149Z',pale,t)+shape('M80 110l21-28 21 27-20-8Z',white,'none',0)+shape('M42 151Q98 139 134 153Q185 162 227 146V174H42Z',white,t)+line('M45 182Q118 177 222 182',pale,2.5)+line('M148 40V26M185 54l12-11',gold,3);break;
+ case 'music':fg=shape('M105 66L171 49V116Q164 132 148 127Q138 121 146 108Q154 99 163 103V69L114 82V143Q107 159 91 154Q78 149 83 136Q89 123 105 128Z',white,ink,3.4)+line('M112 87l53-14',gold,3)+star(67,81,11)+star(190,145,13);break;
+ case 'book':fg=shape('M125 84Q104 59 59 67V154Q101 147 125 167Q152 147 196 154V67Q152 59 125 84Z',white,ink,3)+line('M125 84v83',t,3)+line('M72 88q24-2 40 9M72 106q24-2 40 9M72 124q24-2 40 9M138 97q18-11 44-9M138 115q18-11 44-9M138 133q18-11 44-9',pale,2.5)+shape('M160 68v49l10-8 10 8V66Z',gold,t,2);break;
+ case 'camera':fg=rect(62,77,130,85,11,white)+shape('M91 77l8-17h52l9 17Z',pale,ink)+circle(128,121,30,pale,ink,3)+circle(128,121,19,t,ink)+circle(119,111,6,white)+rect(164,88,15,10,3,gold,ink,1.8)+star(206,60,11);break;
+ case 'sky':fg=cloud(116,78)+cloud(159,126,pale)+line('M73 161q55 10 108 0',t,2)+circle(169,51,16,gold);break;
+ case 'flower':case 'blossom':fg=line('M125 165q-9-56-4-92M125 165q23-35 45-49M123 141q-23-22-42-30',t,4)+shape('M125 153Q145 122 163 129Q153 154 125 153Z',pale,t)+shape('M115 140Q77 126 78 109Q102 112 115 140Z',pale,t)+flower(121,70,1.45)+flower(170,110,.88)+flower(79,103,.9)+line('M100 174h55',t,2);break;
+ case 'leaf':case 'maple':fg=shape('M125 166L126 139L107 143L110 124L70 121L86 103L74 72L99 87L103 57L122 79L126 42L144 79L161 57L162 88L190 74L176 104L195 121L151 125L154 143L132 139Z',season===3?gold:pale,ink,2.7)+line('M126 155V79m0 44-25-21m25 18 28-22',t,2.6)+circle(200,55,4,gold);break;
+ case 'umbrella':fg=shape('M57 114Q63 48 127 48Q191 48 197 114Q177 103 161 116Q143 103 127 116Q110 103 93 116Q75 103 57 114Z',pale,ink,3)+line('M127 49Q97 76 93 116M127 49q30 27 34 67M127 116v47q0 18 17 18q16 0 16-16',ink,3)+line('M56 77l-6 12M188 50l-6 12M202 90l-6 12M99 34l-6 12',t,2.8);break;
+ case 'window':case 'home':fg=rect(75,49,104,120,9,white)+rect(86,60,82,98,3,pale,t)+line('M127 61v97M86 111h82',ink,3.6)+shape('M86 147l22-25 19 19 20-25 21 21v21H86Z',white,t)+circle(145,83,13,gold)+line('M67 171h120',ink,3)+shape('M75 54Q56 82 75 111L86 104V59Z',gold,t,2);break;
+ case 'walk':fg=shape('M43 162Q89 143 119 165Q155 179 211 153V174Q161 197 119 182Q79 161 43 181Z',white,t,1.8)+'<g transform="translate(97 126) rotate(-22)">'+ell(0,4,14,23,pale)+ell(0,-23,13,16,pale)+circle(-9,-43,6,t)+circle(1,-45,5,t)+circle(11,-39,4.5,t)+circle(18,-31,3.5,t)+'</g><g transform="translate(155 78) rotate(20)">'+ell(0,4,14,23,gold)+ell(0,-23,13,16,gold)+circle(-9,-43,6,gold)+circle(1,-45,5,gold)+circle(11,-39,4.5,gold)+circle(18,-31,3.5,gold)+'</g>';break;
+ case 'pencil':fg=rect(70,55,111,117,8,white,t)+line('M87 86h58M87 102h45M87 119h63',pale,2.4)+shape('M122 149L188 65l16 13-67 84-26 9Z',gold,ink,3)+line('M122 149l15 13M180 76l17 13',ink,2)+star(60,45,11);break;
+ case 'chat':fg=shape('M58 62h105q14 0 14 14v47q0 14-14 14H98l-25 22 5-22H58q-14 0-14-14V76q0-14 14-14Z',white,ink,3)+shape('M145 100h45q15 0 15 15v30q0 12-14 12h-7l6 20-25-20h-20q-12 0-12-12v-30q0-15 12-15Z',pale,ink)+circle(77,99,5,t)+circle(110,99,5,t)+circle(143,99,5,t)+heart(169,130,gold);fg=fg.replace('translate(169 130)','translate(169 130) scale(.42)');break;
+ case 'heart':fg=heart(126,103,gold)+shape('M49 149q15-12 29-3l28 14h43q12 0 12 12H104q-8 0-13-4l-31-13-11 8Z',white,ink)+shape('M204 149q-15-12-29-3l-28 14-26-18q-10-5-15 4l21 18h35l31-11 11 10Z',pale,ink)+star(78,59,12)+star(177,68,12);break;
+ case 'clock':fg=circle(126,110,62,white,ink,3.3)+circle(126,110,51,'none',pale,2)+line('M126 66v8M126 144v9M82 110h8M162 110h8',t,3)+line('M126 110V82M126 110l27 17',ink,4)+circle(126,110,5,gold)+star(199,55,11);break;
+ case 'bulb':fg=shape('M105 139C105 125 82 116 82 91C82 62 102 51 126 51C150 51 170 62 170 91C170 116 147 125 147 139Z',gold,ink,3)+rect(105,140,42,15,4,white)+rect(112,156,28,9,4,pale)+line('M117 139l-6-40 15 11 15-11-6 40',ink,2.6)+line('M126 28v12M65 51l10 12M187 51l-10 12M57 102h13M182 102h13',t,3);break;
+ case 'fir':fg=shape('M127 42L91 97h15l-34 43h25l-31 23h122l-31-23h25l-34-43h15Z',t,ink,2.6)+shape('M127 42L91 97h72Z',white,pale,1.6)+shape('M106 97l-34 43h110l-34-43-21 10Z',white,pale,1.6)+rect(118,164,19,19,2,pale,ink,2)+snow(199,77,11)+star(127,37,9,gold);break;
+ case 'mitten':fg=shape('M98 84V59Q98 45 113 45Q128 45 128 60v23-24q0-15 15-15 13 0 14 16l5 40 12-11q13-10 23 1q7 10-1 22l-35 43H99q-14-26-16-49l-3-20q0-15 12-15Z',pale,ink,3)+rect(99,152,63,24,5,white,ink)+line('M111 162h39',t,2.5)+snow(127,111,18,white);break;
+ case 'snowflake':fg=Array.from({length:6},(_,k)=>'<g transform="rotate('+k*60+' 126 109)">'+line('M126 109V38M126 64l-15-15M126 64l15-15M126 87l-23-23M126 87l23-23',t,4)+'</g>').join('')+circle(126,109,11,white,ink);break;
+ case 'bird':fg=shape('M72 137Q70 92 114 85Q126 55 149 68Q161 73 164 93l20 9-21 8q-11 48-75 43l-31 16 10-28Z',white,ink,3)+shape('M99 113Q119 100 142 115Q130 138 102 135Z',pale,t)+circle(151,87,3,ink)+line('M116 153l-4 17m20-18 10 16M64 173q61-5 125 0',t,2.7);break;
+ case 'watering':fg=shape('M84 103H158l-7 58H92Z',pale,ink,3)+shape('M153 113l26-24 9 6-30 43Z',white,ink)+line('M82 110Q44 80 61 66Q80 51 112 98',ink,3)+line('M181 90l8-10M190 94l10-5M196 105l12-4',t,2.6)+flower(155,52,.7)+line('M155 88V65',t,2.6);break;
+ case 'butterfly':fg=shape('M126 107Q70 37 62 81Q56 119 113 123Q65 144 90 165Q112 180 126 130Z',gold,ink,2.6)+shape('M126 107Q182 37 190 81Q196 119 139 123Q187 144 162 165Q140 180 126 130Z',pale,ink,2.6)+line('M126 98v41M126 98q-19-32-23-24M126 98q19-32 23-24',ink,3)+circle(126,101,5,ink);break;
+ case 'lemon':fg=shape('M83 152Q52 119 88 81Q120 49 162 85Q197 122 160 155Q125 184 83 152Z',gold,ink,3)+shape('M122 74Q136 42 177 49Q163 77 122 74Z',pale,t)+line('M121 76l27-16',ink,2)+circle(154,135,31,white,ink,2.3)+circle(154,135,25,gold,'none',0)+Array.from({length:6},(_,k)=>'<g transform="rotate('+k*60+' 154 135)">'+line('M154 135v-25',white,2)+'</g>').join('');break;
+ case 'acorn':fg=shape('M98 94Q89 155 126 174Q162 149 155 94Z',gold,ink,2.7)+shape('M87 99Q85 61 126 58Q167 61 165 99Z',pale,ink,2.7)+line('M109 67q-5 11-4 25M126 61v32M143 67q5 11 4 25M126 59l9-21',t,2.6)+branch(161,115,40);break;
+ default:fg=star(126,108,43,gold)+circle(126,108,18,white,t);
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 210" width="100%" height="100%" role="presentation"><g>'+bg+fg+'</g></svg>';
+}
+function dateLabel(i){return kDay(i)+' '+gen[kMonth(i)]+' '+kYear(i);}
+function dayCounter(i){return (openCount===0?'Приклад • ':'')+(i<8?'Святкова картка '+(i+1)+' із 8':'День '+(i-7)+' із 365');}
 function renderCard(animate=false){
  const i=selected,d=dates[i],m=kMonth(i),s=seasons[seasonFor(m)];
  const root=document.documentElement;for(const v of ['soft','light','bud','art','art2'])root.style.setProperty('--'+v,s[v]);root.style.setProperty('--season',s.color);
- $('seasonLabel').textContent=s.label; $('dayNum').textContent=String(kDay(i)).padStart(2,'0');$('monthText').textContent=gen[m];$('weekday').textContent=fmt.format(new Date(start+i*unit)).replace('пʼ','п’');$('quote').textContent=d.quote;$('action').textContent=d.action;$('dayIndex').textContent=(openCount===0?'Приклад • ':'')+'День '+(i+1)+' із 365';$('art').innerHTML=artSVG(i,s);
+ $('seasonLabel').textContent=i<8?'Святкові дні':s.label; $('cardYear').textContent=kYear(i); $('dayNum').textContent=String(kDay(i)).padStart(2,'0');$('monthText').textContent=gen[m];$('weekday').textContent=fmt.format(new Date(start+i*unit)).replace('пʼ','п’');$('quote').textContent=d.quote;$('action').textContent=d.action;$('dayIndex').textContent=dayCounter(i);$('art').innerHTML=artSVG(i,s);
  $('prev').disabled=i===0||openCount===0;$('next').disabled=i>=openCount-1;$('today').disabled=openCount===0||i===openCount-1;
- $('preview').hidden=openCount>0;$('preview').textContent='Календар відкриється 1 січня 2027 року. Зараз показано приклад першої картки.';
- $('progress').style.width=(openCount/365*100)+'%';$('progressText').textContent='Відкрито '+openCount+' із 365 карток';
+ $('preview').hidden=openCount>0;$('preview').textContent='Святкові картки відкриваються з 24 грудня 2026 року. Зараз показано першу з них.';
+ $('progress').style.width=(openCount/TOTAL*100)+'%';$('progressText').textContent='Святкові: '+Math.min(8,openCount)+' із 8 · 2027: '+Math.max(0,openCount-8)+' із 365';
  if(animate){$('card').classList.remove('is-turning');void $('card').offsetWidth;$('card').classList.add('is-turning');}
  $('status').textContent='';$('copyhint').textContent='';
 }
-function renderMonth(){const m=currentMonth;$('monthSelect').value=String(m);$('monthPrev').disabled=m===0;$('monthNext').disabled=m===11;const g=$('grid');g.replaceChildren();const blank=(new Date(utc(m,1)).getUTCDay()+6)%7;for(let j=0;j<blank;j++)g.append(document.createElement('span'));const end=new Date(Date.UTC(Y,m+1,0)).getUTCDate();
- for(let d=1;d<=end;d++){const i=Math.round((utc(m,d)-start)/unit),b=document.createElement('button');b.type='button';b.textContent=d;b.disabled=i>=openCount;b.setAttribute('aria-label',dateLabel(i)+(b.disabled?', ще закрито':''));if(i===selected&&openCount){b.classList.add('selected');b.setAttribute('aria-pressed','true')}else b.setAttribute('aria-pressed','false');if(utc(m,d)===actual){b.classList.add('today');b.setAttribute('aria-current','date')}b.addEventListener('click',()=>show(i));g.append(b);}
+function renderMonth(){const m=currentMonth;$('monthSelect').value=String(m);$('monthPrev').disabled=m===0;$('monthNext').disabled=m===12;const g=$('grid');g.replaceChildren();const blank=(new Date(utc(m,1)).getUTCDay()+6)%7;for(let j=0;j<blank;j++)g.append(document.createElement('span'));const end=new Date(Date.UTC(2026,12+m,0)).getUTCDate();
+ for(let d=1;d<=end;d++){const i=Math.round((utc(m,d)-start)/unit),b=document.createElement('button');b.type='button';b.textContent=d;b.disabled=i<0||i>=openCount;b.setAttribute('aria-label',dateLabel(i)+(i<0?', до початку календаря':b.disabled?', ще закрито':''));if(i===selected&&openCount){b.classList.add('selected');b.setAttribute('aria-pressed','true')}else b.setAttribute('aria-pressed','false');if(utc(m,d)===actual){b.classList.add('today');b.setAttribute('aria-current','date')}b.addEventListener('click',()=>show(i));g.append(b);}
 }
-function show(i,animate=true){if(i<0||i>=openCount)return;selected=i;currentMonth=kMonth(i);renderCard(animate);renderMonth();}
-names.forEach((n,i)=>{$('monthSelect').add(new Option(n,String(i)))});
+function show(i,animate=true){if(i<0||i>=openCount)return;selected=i;currentMonth=monthIndex(i);renderCard(animate);renderMonth();}
+monthNames.forEach((n,i)=>{$('monthSelect').add(new Option(n,String(i)))});
 $('monthSelect').addEventListener('change',e=>{currentMonth=Number(e.target.value);renderMonth()});
-$('monthPrev').onclick=()=>{if(currentMonth>0){currentMonth--;renderMonth()}};$('monthNext').onclick=()=>{if(currentMonth<11){currentMonth++;renderMonth()}};
+$('monthPrev').onclick=()=>{if(currentMonth>0){currentMonth--;renderMonth()}};$('monthNext').onclick=()=>{if(currentMonth<12){currentMonth++;renderMonth()}};
 $('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);$('today').onclick=()=>show(openCount-1);
 const textShare=()=> 'Календар гарного настрою 2027 • '+dateLabel(selected)+'\n'+dates[selected].quote+'\nМаленька ідея дня: '+dates[selected].action+'\nhttps://learn4life-ua.github.io/vykhovnyi-prostir/tools/mood-calendar/'+(openCount===0?'\n(Приклад картки)':'');
 function notify(s){$('status').textContent=s;$('copyhint').textContent=s}
 $('copy').onclick=async()=>{try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(textShare());notify('Скопійовано!')}catch{const t=document.createElement('textarea');t.value=textShare();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();notify(ok?'Скопійовано!':'Не вдалося скопіювати. Виділи потрібний текст вручну.')}};
 function wrapLines(ctx,text,max){const lines=[];let line='';for(const word of text.split(/\s+/)){const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>max){lines.push(line);line=word}else line=candidate}if(line)lines.push(line);return lines;}
-$('download').onclick=async()=>{try{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),s=seasons[seasonFor(kMonth(selected))],d=dates[selected];x.fillStyle=s.light;x.fillRect(0,0,1080,1350);x.fillStyle=s.soft;x.beginPath();x.arc(1090,0,425,0,Math.PI*2);x.fill();x.fillStyle=s.color;x.font='bold 26px Arial';x.fillText('КАЛЕНДАР ГАРНОГО НАСТРОЮ 2027',76,80);x.font='bold 174px Arial';x.fillText(String(kDay(selected)).padStart(2,'0'),72,265);x.font='bold 52px Arial';x.fillText(gen[kMonth(selected)],80,342);x.font='34px Arial';x.fillText(fmt.format(new Date(start+selected*unit)),80,390);const artwork=artSVG(selected,s).replace('width="100%" height="100%"','width="500" height="420"');const obj=URL.createObjectURL(new Blob([artwork],{type:'image/svg+xml;charset=utf-8'}));const image=new Image();try{await new Promise((res,rej)=>{image.onload=res;image.onerror=rej;image.src=obj});x.drawImage(image,580,94,470,395);}finally{URL.revokeObjectURL(obj)}
+$('download').onclick=async()=>{try{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),s=seasons[seasonFor(kMonth(selected))],d=dates[selected];x.fillStyle=s.light;x.fillRect(0,0,1080,1350);x.fillStyle=s.soft;x.beginPath();x.arc(1090,0,425,0,Math.PI*2);x.fill();x.fillStyle=s.color;x.font='bold 26px Arial';x.fillText('КАЛЕНДАР ГАРНОГО НАСТРОЮ '+kYear(selected),76,80);x.font='bold 174px Arial';x.fillText(String(kDay(selected)).padStart(2,'0'),72,265);x.font='bold 52px Arial';x.fillText(gen[kMonth(selected)],80,342);x.font='34px Arial';x.fillText(fmt.format(new Date(start+selected*unit)),80,390);const artwork=artSVG(selected,s).replace('width="100%" height="100%"','width="500" height="420"');const obj=URL.createObjectURL(new Blob([artwork],{type:'image/svg+xml;charset=utf-8'}));const image=new Image();try{await new Promise((res,rej)=>{image.onload=res;image.onerror=rej;image.src=obj});x.drawImage(image,580,94,470,395);}finally{URL.revokeObjectURL(obj)}
  x.fillStyle='#152731';x.font='bold 64px Arial';const q=wrapLines(x,d.quote,930);let qSize=64;while(q.length>5&&qSize>46){qSize-=3;x.font='bold '+qSize+'px Arial';q.splice(0,q.length,...wrapLines(x,d.quote,930));}let y=515;for(const line of q){x.fillText(line,76,y);y+=qSize*1.21}
- const separator=Math.max(910,y+15);x.strokeStyle=s.art2;x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(76,separator);x.lineTo(1004,separator);x.stroke();x.setLineDash([]);x.font='bold 25px Arial';x.fillStyle=s.color;x.fillText('МАЛЕНЬКА ІДЕЯ ДНЯ',76,separator+55);x.font='38px Arial';x.fillStyle='#152731';y=separator+110;for(const line of wrapLines(x,d.action,925)){x.fillText(line,76,y);y+=48}x.font='bold 24px Arial';x.fillStyle=s.color;x.fillText('Цифровий виховний простір',76,1290);x.textAlign='right';x.fillText((openCount===0?'Приклад • ':'')+'День '+(selected+1)+' із 365',1004,1290);
+ const separator=Math.max(910,y+15);x.strokeStyle=s.art2;x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(76,separator);x.lineTo(1004,separator);x.stroke();x.setLineDash([]);x.font='bold 25px Arial';x.fillStyle=s.color;x.fillText('МАЛЕНЬКА ІДЕЯ ДНЯ',76,separator+55);x.font='38px Arial';x.fillStyle='#152731';y=separator+110;for(const line of wrapLines(x,d.action,925)){x.fillText(line,76,y);y+=48}x.font='bold 24px Arial';x.fillStyle=s.color;x.fillText('Цифровий виховний простір',76,1290);x.textAlign='right';x.fillText(dayCounter(selected),1004,1290);
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw new Error('PNG');const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='nastrii-'+d.date+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Картку збережено у PNG.')}catch(e){notify('Не вдалося зберегти картку. Спробуй ще раз.')}};
-function refresh(){const now=todayKyiv();if(now===actual)return;const wasLatest=selected===Math.max(0,openCount-1);actual=now;openCount=Math.max(0,Math.min(365,Math.floor((actual-start)/unit)+1));if(wasLatest||selected>=openCount){selected=Math.max(0,openCount-1);currentMonth=kMonth(selected);}renderCard();renderMonth();}
+function refresh(){const now=todayKyiv();if(now===actual)return;const wasLatest=selected===Math.max(0,openCount-1);actual=now;openCount=Math.max(0,Math.min(TOTAL,Math.floor((actual-start)/unit)+1));if(wasLatest||selected>=openCount){selected=Math.max(0,openCount-1);currentMonth=monthIndex(selected);}renderCard();renderMonth();}
 renderCard();renderMonth();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('pageshow',refresh);
 if(embed&&window.parent!==window){let old=0;new ResizeObserver(()=>{const h=Math.ceil(document.querySelector('.sheet').getBoundingClientRect().height);if(h!==old){old=h;window.parent.postMessage({type:'vykhovnyi-mood-calendar-height',height:h},'*')}}).observe(document.querySelector('.sheet'));}
 </script>
