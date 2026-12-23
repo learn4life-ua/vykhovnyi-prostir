@@ -44,7 +44,7 @@ const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,v
 state.todayISO=isPreview?preview:state.realISO;
 state.lastISO=clamp(state.todayISO);
 state.currentISO=state.lastISO;
-function realOpen(iso){return inRange(iso)&&iso<=state.todayISO;}
+function realOpen(iso){return inRange(iso);}
 function setView(iso){const d=parse(iso);state.viewYear=d.getUTCFullYear();state.viewMonth=d.getUTCMonth();}
 function renderLeaf(el,iso){
  const c=getCard(iso);
@@ -57,17 +57,18 @@ function renderLeaf(el,iso){
 }
 function renderControls(){
  const before=state.todayISO<START;
- $('prevBtn').disabled=state.busy||before||state.currentISO<=START;
- const hasNext=!before&&realOpen(addDays(state.currentISO,1));
+ $('prevBtn').disabled=state.busy||state.currentISO<=START;
+ const hasNext=realOpen(addDays(state.currentISO,1));
  $('nextBtn').disabled=state.busy||!hasNext;
  $('tearBtn').disabled=state.busy||!hasNext;
- $('tearBtn').textContent=hasNext?'Відірвати аркуш ↘':before?'Старт 24 грудня 2026':state.currentISO===END?'Усі аркуші відкрито':'Наступний аркуш відкриється завтра';
- $('todayBtn').hidden=before||state.currentISO===state.lastISO;
+ $('tearBtn').textContent=hasNext?'Відірвати аркуш ↘':'Останній аркуш';
+ $('todayBtn').hidden=state.currentISO===state.lastISO;
+ $('todayBtn').textContent=before?'До першої картки':state.todayISO>END?'До останньої картки':'Повернутися до сьогодні';
  $('todayBtn').disabled=state.busy;
  $('copy').disabled=state.busy;$('download').disabled=state.busy;
  const msg=$('previewNote');
- msg.hidden=!isPreview&&!before;
- msg.textContent=isPreview?'Демо-перегляд: '+formatterDate(preview)+'. Не впливає на реальні дати відкриття.':before?'Календар відкриється 24 грудня 2026 року. Зараз показано приклад першої картки.':'';
+ msg.hidden=!isPreview;
+ msg.textContent=isPreview?'Демо-перегляд: '+formatterDate(preview):'';
  $('fullLink').hidden=!embed;
  if(embed&&isPreview)$('fullLink').href='./?preview='+preview;
 }
@@ -80,7 +81,7 @@ function renderGrid(){
  markup+='<span class="blank" aria-hidden="true"></span>'.repeat(offset);
  for(let day=1;day<=total;day++){
   const iso=toISO(y,m,day),opened=realOpen(iso),selected=iso===state.currentISO,actual=iso===state.todayISO;
-  const label=escape(formatterDate(iso)+(!opened?', ще закрито':''));
+  const label=escape(formatterDate(iso)+(!opened?', поза календарем':''));
   if(opened)markup+='<button type="button" data-iso="'+iso+'" aria-label="'+label+'" aria-pressed="'+selected+'" '+(actual?'aria-current="date" ':'')+'class="'+[selected?'current':'unlocked',actual?'is-today':''].filter(Boolean).join(' ')+'">'+day+'</button>';
   else markup+='<span class="locked" title="'+label+'">'+day+'</span>';
  }
@@ -125,7 +126,7 @@ function refresh(){
 function notify(message){$('status').textContent=message;}
 function shareText(){
  const c=getCard(state.currentISO);
- return 'Календар теплих моментів 2027 · '+formatterDate(c.iso)+'\n'+c.quote+'\n'+(c.actionLabel||'Маленька радість дня')+': '+c.action+'\n'+link+(isPreview?'\n(Демо-перегляд)':state.todayISO<START?'\n(Приклад картки)':'');
+ return 'Календар теплих моментів 2027 · '+formatterDate(c.iso)+'\n'+c.quote+'\n'+(c.actionLabel||'Маленька радість дня')+': '+c.action+'\n'+link+(isPreview?'\n(Демо-перегляд)':'');
 }
 async function copy(){
  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(shareText());notify('Скопійовано!');}
@@ -164,7 +165,7 @@ async function download(){
  ctx.save();ctx.translate(93,1273);ctx.rotate(-8*Math.PI/180);
  for(const [x,y,col] of [[0,0,'#152731'],[16,0,'#ae2220'],[0,16,'#009846'],[16,16,'#ffed00']]){ctx.fillStyle=col;ctx.fillRect(x,y,13,13);}ctx.restore();
  ctx.fillStyle='#536367';ctx.font='700 24px Arial';ctx.fillText('Цифровий виховний простір',137,1295);
- ctx.textAlign='right';ctx.font='700 21px Arial';ctx.fillText(isPreview?'Демо-перегляд':state.todayISO<START?'Приклад':c.badge||String(c.year),1003,1295,440);
+ ctx.textAlign='right';ctx.font='700 21px Arial';ctx.fillText(isPreview?'Демо-перегляд':c.badge||String(c.year),1003,1295,440);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG');
  const url=URL.createObjectURL(blob),aTag=document.createElement('a');aTag.href=url;aTag.download='nastrii-'+c.iso+'.png';document.body.append(aTag);aTag.click();aTag.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Картку збережено у PNG.');
  }catch{notify('Не вдалося зберегти картку. Спробуй ще раз.');}finally{btn.disabled=state.busy;}
