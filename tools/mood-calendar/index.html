@@ -982,6 +982,12 @@
     .full-link{color:white;background:#007e42;border-color:#007e42}
     .full-link:hover{background:#006531;color:white}
     .full-link[hidden]{display:none!important}
+    .save-wrap{position:relative}
+    .save-wrap #download{gap:5px}
+    .save-options{position:absolute;bottom:calc(100% + 7px);right:0;z-index:20;min-width:167px;padding:6px;background:#fff;border:1px solid #d5ded3;border-radius:12px;box-shadow:0 7px 24px rgba(21,39,49,.16)}
+    .save-options[hidden]{display:none}
+    .share-tools .save-options button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;min-height:49px;padding:8px 12px;text-align:left;font-size:13px}
+    .save-options small{font-size:11px;font-weight:500;color:#45616c}
     .status{min-height:1.25em;text-align:center;font-size:12px;color:#007e42;font-weight:700;margin-top:4px}
     .quick-bar{min-height:0;margin-top:5px}
     .help{margin-top:8px}
@@ -989,7 +995,7 @@
     .quote,.little span,.card-badge{overflow-wrap:anywhere}
     .card-badge{text-align:right}
     body.embed{min-height:0;background:transparent}
-    body.embed header,body.embed .intro,body.embed .layout>div,body.embed .controls,body.embed .quick-bar,body.embed .help,body.embed #download{display:none}
+    body.embed header,body.embed .intro,body.embed .layout>div,body.embed .controls,body.embed .quick-bar,body.embed .help,body.embed #saveWrap{display:none}
     body.embed .wrap{padding:0;width:100%}
     body.embed .layout{display:block}
     body.embed .calendar{padding:6px 5px 4px}
@@ -1041,7 +1047,7 @@
         </div>
 
         <div class="share-tools">
-          <button type="button" id="copy">Скопіювати картку</button><button type="button" id="download">Зберегти картку</button><a class="full-link" id="fullLink" hidden href="./" target="_blank" rel="noopener">Весь календар ↗</a>
+          <button type="button" id="copy">Скопіювати картку</button><div class="save-wrap" id="saveWrap"><button type="button" id="download" aria-expanded="false" aria-controls="saveOptions">Зберегти картку <span aria-hidden="true">⌄</span></button><div class="save-options" id="saveOptions" hidden><button type="button" id="saveCard"><span>Картка</span><small>1080 × 1350</small></button><button type="button" id="saveStory"><span>Історія</span><small>1080 × 1920</small></button></div></div><a class="full-link" id="fullLink" hidden href="./" target="_blank" rel="noopener">Весь календар ↗</a>
         </div>
         <div class="status" id="status" role="status"></div>
         <div class="quick-bar">
@@ -1078,6 +1084,6 @@
 
   <noscript><p>Для відкриття щоденної картки потрібно увімкнути JavaScript.</p></noscript>
   <script src="cards-data.js" defer></script>
-  <script src="calendar.js?v=20261223-2" defer></script>
+  <script src="calendar.js?v=20261223-3" defer></script>
 </body>
 </html>

@@ -40,7 +40,7 @@ function getCard(iso){
 const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const preview=params.get('preview');
 const isPreview=inRange(preview);
-const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,viewYear:2026,viewMonth:11,busy:false};
+const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,viewYear:2026,viewMonth:11,busy:false,saving:false};
 state.todayISO=isPreview?preview:state.realISO;
 state.lastISO=clamp(state.todayISO);
 state.currentISO=state.lastISO;
@@ -65,7 +65,8 @@ function renderControls(){
  $('todayBtn').hidden=state.currentISO===state.lastISO;
  $('todayBtn').textContent=before?'До першої картки':state.todayISO>END?'До останньої картки':'Повернутися до сьогодні';
  $('todayBtn').disabled=state.busy;
- $('copy').disabled=state.busy;$('download').disabled=state.busy;
+ $('copy').disabled=state.busy;$('download').disabled=state.busy||state.saving;
+ if(state.busy)closeSaveOptions();
  const msg=$('previewNote');
  msg.hidden=!isPreview;
  msg.textContent=isPreview?'Демо-перегляд: '+formatterDate(preview):'';
@@ -135,48 +136,94 @@ async function copy(){
 function wrap(ctx,text,max){
  const lines=[];let row='';for(const word of text.split(/\s+/)){const tmp=row?row+' '+word:word;if(row&&ctx.measureText(tmp).width>max){lines.push(row);row=word;}else row=tmp;}if(row)lines.push(row);return lines;
 }
-function fit(ctx,text,max,size,rows,weight=700){let lines;do{ctx.font=weight+' '+size+'px Arial';lines=wrap(ctx,text,max);if(lines.length<=rows||size<=24)break;size-=2;}while(true);return {size,lines};}
+let exportFont='Arial, sans-serif';
+function fit(ctx,text,max,size,rows,weight=700){let lines;do{ctx.font=weight+' '+size+'px '+exportFont;lines=wrap(ctx,text,max);if(lines.length<=rows||size<=24)break;size-=2;}while(true);return {size,lines};}
 function drawCover(ctx,img,x,y,w,h){
  const ratio=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=w/ratio,sh=h/ratio;
  ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);
 }
 function image(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
-async function download(){
- if(state.busy)return;
- const c=getCard(state.currentISO),btn=$('download');btn.disabled=true;
- try{
- const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
- const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas');
- ctx.fillStyle='#203740';ctx.fillRect(0,0,1080,1350);
- ctx.textAlign='center';ctx.fillStyle='#f6f9f8';ctx.font='700 25px Arial';ctx.fillText('КАЛЕНДАР ТЕПЛИХ МОМЕНТІВ • '+c.year,540,46);ctx.textAlign='left';
- const artwork=await image(c.image);drawCover(ctx,artwork,0,72,1080,600);
- const gradient=ctx.createLinearGradient(0,670,1080,1350);gradient.addColorStop(0,c.palette.g1);gradient.addColorStop(.58,c.palette.g2);gradient.addColorStop(1,c.palette.g3);ctx.fillStyle=gradient;ctx.fillRect(0,672,1080,678);
- ctx.fillStyle='#f7f5ef';ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(38,701,1004,613,28);ctx.fill();}else ctx.fillRect(38,701,1004,613);
- ctx.fillStyle=c.palette.accent;ctx.font='700 126px Arial';ctx.fillText(String(c.day),77,850);
- ctx.fillStyle='#152731';ctx.font='700 31px Arial';ctx.fillText(c.month,80,891);ctx.font='26px Arial';ctx.fillText(c.weekday,80,925);
- ctx.strokeStyle='#d0d4d3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(258,752);ctx.lineTo(258,939);ctx.stroke();
- const q=fit(ctx,c.quote,704,45,5);ctx.fillStyle='#152731';let y=760+q.size;
- for(const l of q.lines){ctx.fillText(l,294,y);y+=q.size*1.2;}
- const separator=Math.max(991,y+16);
- ctx.strokeStyle=c.palette.accent;ctx.beginPath();ctx.moveTo(77,separator);ctx.lineTo(1000,separator);ctx.stroke();
- ctx.fillStyle=c.palette.accent;ctx.font='700 29px Arial';ctx.fillText(c.actionLabel||'Маленька радість дня',77,separator+47);
- const a=fit(ctx,c.action,925,32,Math.max(1,Math.floor((1260-separator-70)/39)),400);ctx.fillStyle='#152731';y=separator+78+a.size;
- for(const l of a.lines){ctx.fillText(l,77,y);y+=a.size*1.22;}
- ctx.save();ctx.translate(93,1273);ctx.rotate(-8*Math.PI/180);
- for(const [x,y,col] of [[0,0,'#152731'],[16,0,'#ae2220'],[0,16,'#009846'],[16,16,'#ffed00']]){ctx.fillStyle=col;ctx.fillRect(x,y,13,13);}ctx.restore();
- ctx.fillStyle='#536367';ctx.font='700 24px Arial';ctx.fillText('Цифровий виховний простір',137,1295);
- ctx.textAlign='right';ctx.font='700 21px Arial';ctx.fillText(isPreview?'Демо-перегляд':c.badge||String(c.year),1003,1295,440);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG');
- const url=URL.createObjectURL(blob),aTag=document.createElement('a');aTag.href=url;aTag.download='nastrii-'+c.iso+'.png';document.body.append(aTag);aTag.click();aTag.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Картку збережено у PNG.');
- }catch{notify('Не вдалося зберегти картку. Спробуй ще раз.');}finally{btn.disabled=state.busy;}
+function closeSaveOptions(){
+ $('saveOptions').hidden=true;$('download').setAttribute('aria-expanded','false');
 }
+function toggleSaveOptions(){
+ if(state.busy||state.saving)return;
+ const open=$('saveOptions').hidden;
+ $('saveOptions').hidden=!open;$('download').setAttribute('aria-expanded',String(open));
+ if(open)$('saveCard').focus();
+}
+function exportText(ctx,weight,size){ctx.font=weight+' '+size+'px '+exportFont;}
+function fillRounded(ctx,x,y,w,h,r,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);ctx.fill();}else ctx.fillRect(x,y,w,h);
+}
+function cardBackground(ctx,c,w,h,y=0){
+ const g=ctx.createLinearGradient(0,y,w,y+h);g.addColorStop(0,c.palette.g1);g.addColorStop(.58,c.palette.g2);g.addColorStop(1,c.palette.g3);return g;
+}
+function drawCard(ctx,c,artwork,previewMode){
+ ctx.fillStyle='#203740';ctx.fillRect(0,0,1080,1350);
+ ctx.textAlign='center';ctx.fillStyle='#f6f9f8';exportText(ctx,700,25);ctx.fillText('Календар теплих моментів • '+c.year,540,46);ctx.textAlign='left';
+ drawCover(ctx,artwork,0,72,1080,600);
+ ctx.fillStyle=cardBackground(ctx,c,1080,678,672);ctx.fillRect(0,672,1080,678);
+ fillRounded(ctx,38,701,1004,613,28,'#f7f5ef');
+ ctx.fillStyle=c.palette.accent;exportText(ctx,700,126);ctx.fillText(String(c.day),77,850);
+ ctx.fillStyle='#152731';exportText(ctx,700,31);ctx.fillText(c.month,80,891,170);exportText(ctx,400,26);ctx.fillText(c.weekday,80,925,170);
+ ctx.strokeStyle='#d0d4d3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(258,752);ctx.lineTo(258,939);ctx.stroke();
+ const q=fit(ctx,c.quote,704,45,4);ctx.fillStyle='#152731';let y=760+q.size;
+ for(const l of q.lines){ctx.fillText(l,294,y);y+=q.size*1.17;}
+ const separator=Math.max(978,y+7);
+ ctx.strokeStyle=c.palette.accent;ctx.beginPath();ctx.moveTo(77,separator);ctx.lineTo(1000,separator);ctx.stroke();
+ ctx.fillStyle=c.palette.accent;exportText(ctx,700,29);ctx.fillText(c.actionLabel||'Маленька радість дня',77,separator+43);
+ // Reserve the lower band for the brand and commemorative label.
+ let aSize=32,lines=[];
+ do{exportText(ctx,400,aSize);lines=wrap(ctx,c.action,925);if(separator+72+aSize+(lines.length-1)*aSize*1.22<=1220||aSize<=23)break;aSize--;}while(true);
+ ctx.fillStyle='#152731';y=separator+72+aSize;
+ for(const l of lines){ctx.fillText(l,77,y);y+=aSize*1.22;}
+ ctx.save();ctx.translate(93,1244);ctx.rotate(-8*Math.PI/180);
+ for(const [x,y,col] of [[0,0,'#152731'],[16,0,'#ae2220'],[0,16,'#009846'],[16,16,'#ffed00']]){ctx.fillStyle=col;ctx.fillRect(x,y,13,13);}ctx.restore();
+ ctx.fillStyle='#536367';exportText(ctx,700,24);ctx.fillText('Цифровий виховний простір',137,1266,420);
+ ctx.textAlign='right';let size=23;const badge=previewMode?'Демо-перегляд':c.badge||String(c.year);
+ do{exportText(ctx,700,size);if(ctx.measureText(badge).width<=440||size<=17)break;size--;}while(true);
+ ctx.fillText(badge,1003,1266,440);ctx.textAlign='left';
+}
+async function download(format){
+ if(state.busy||state.saving)return;
+ const c=getCard(state.currentISO),btn=$('download'),story=format==='story';
+ closeSaveOptions();state.saving=true;btn.disabled=true;btn.textContent='Готуємо картку…';notify('Готуємо картку…');
+ try{
+ if(document.fonts?.ready)await document.fonts.ready;
+ exportFont=getComputedStyle(document.body).fontFamily||'Arial, sans-serif';
+ const artwork=await image(c.image);
+ const card=document.createElement('canvas');card.width=1080;card.height=1350;
+ const cardCtx=card.getContext('2d');if(!cardCtx)throw Error('Canvas');
+ drawCard(cardCtx,c,artwork,isPreview);
+ let canvas=card;
+ if(story){
+  canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas');
+  ctx.fillStyle=cardBackground(ctx,c,1080,1920);ctx.fillRect(0,0,1080,1920);
+  const glaze=ctx.createLinearGradient(0,0,0,1920);glaze.addColorStop(0,'rgba(21,39,49,.27)');glaze.addColorStop(.5,'rgba(21,39,49,.06)');glaze.addColorStop(1,'rgba(21,39,49,.25)');ctx.fillStyle=glaze;ctx.fillRect(0,0,1080,1920);
+  // A 996×1245 card centered in the safe area, away from Story controls.
+  const x=42,y=300,w=996,h=1245;
+  ctx.save();ctx.shadowColor='rgba(21,39,49,.25)';ctx.shadowBlur=34;ctx.shadowOffsetY=10;fillRounded(ctx,x,y,w,h,24,'#203740');ctx.restore();
+  ctx.save();ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,24);else ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(card,x,y,w,h);ctx.restore();
+ }
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG');
+ const url=URL.createObjectURL(blob),aTag=document.createElement('a');aTag.href=url;aTag.download='kalendar-'+c.iso+(story?'-story':'')+'.png';document.body.append(aTag);aTag.click();aTag.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Збережено ✓');
+ setTimeout(()=>{if($('status').textContent==='Збережено ✓')notify('');},2200);
+ }catch{notify('Не вдалося зберегти картку. Спробуй ще раз.');}finally{state.saving=false;btn.disabled=state.busy;btn.innerHTML='Зберегти картку <span aria-hidden="true">⌄</span>';}
+}
+
 $('prevBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,-1)));
 $('nextBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
 $('tearBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
 $('todayBtn').addEventListener('click',()=>navigate(state.lastISO));
 $('prevMonthBtn').addEventListener('click',()=>{if(state.viewYear===2026&&state.viewMonth===11)return;if(--state.viewMonth<0){state.viewMonth=11;state.viewYear--;}renderGrid();});
 $('nextMonthBtn').addEventListener('click',()=>{if(state.viewYear===2027&&state.viewMonth===11)return;if(++state.viewMonth>11){state.viewMonth=0;state.viewYear++;}renderGrid();});
-$('copy').addEventListener('click',copy);$('download').addEventListener('click',download);
+$('copy').addEventListener('click',copy);$('download').addEventListener('click',toggleSaveOptions);
+$('saveCard').addEventListener('click',()=>download('card'));$('saveStory').addEventListener('click',()=>download('story'));
+document.addEventListener('click',e=>{if(!$('saveWrap').contains(e.target))closeSaveOptions();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('saveOptions').hidden){closeSaveOptions();$('download').focus();}});
 document.addEventListener('keydown',e=>{if(embed||e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target?.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();navigate(addDays(state.currentISO,-1));}if(e.key==='ArrowRight'){e.preventDefault();navigate(addDays(state.currentISO,1),true);}});
 let touch=null;
 $('stack').addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
