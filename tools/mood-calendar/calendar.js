@@ -1,0 +1,194 @@
+(function () {
+'use strict';
+const START='2026-12-24', END='2027-12-31', UNIT=86400000;
+const DATA=window.MOOD_CARDS_DATA;
+const params=new URLSearchParams(location.search);
+const embed=params.get('embed')==='1';
+const link='https://learn4life-ua.github.io/vykhovnyi-prostir/tools/mood-calendar/';
+const $=id=>document.getElementById(id);
+const months=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const gen=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const weekdays=['неділя','понеділок','вівторок','середа','четвер','п’ятниця','субота'], wd=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const palettes={
+ festive:{accent:'#9b4b2a',g1:'#9e6441',g2:'#b1835b',g3:'#7c8990'},
+ winter:{accent:'#2b5e73',g1:'#355c70',g2:'#5f8799',g3:'#8fa4ad'},
+ gold:{accent:'#9a6324',g1:'#8e6234',g2:'#b89056',g3:'#7a848a'},
+ spring:{accent:'#2c6e49',g1:'#3d7456',g2:'#759e83',g3:'#9ab0a2'},
+ summer:{accent:'#9b4b20',g1:'#a86b32',g2:'#cf9b5a',g3:'#859c93'},
+ autumn:{accent:'#96472c',g1:'#8c4e38',g2:'#b87a54',g3:'#7b8082'}
+};
+const parse=iso=>new Date(iso+'T00:00:00Z');
+const isoDate=d=>d.toISOString().slice(0,10);
+const addDays=(iso,n)=>isoDate(new Date(parse(iso).getTime()+n*UNIT));
+const pad=n=>String(n).padStart(2,'0');
+const toISO=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+function validISO(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(parse(s).getTime())&&isoDate(parse(s))===s;}
+const inRange=s=>validISO(s)&&s>=START&&s<=END;
+const clamp=s=>s<START?START:s>END?END:s;
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getKyivTodayISO(){
+ const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'});
+ const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(p=>[p.type,p.value]));
+ return `${parts.year}-${parts.month}-${parts.day}`;
+}
+function season(y,m){return y===2026?['святкові дні','festive'] : m===11||m<2?['зима','winter']:m<5?['весна','spring']:m<8?['літо','summer']:['осінь','autumn'];}
+function getCard(iso){
+ const d=parse(iso),m=d.getUTCMonth(),y=d.getUTCFullYear(),card=DATA[iso];
+ if(!card||!/^[-a-zA-Z0-9_]+$/.test(card.art))throw Error('Неповна картка: '+iso);
+ return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp',palette:palettes[card.palette]||palettes[season(y,m)[1]]};
+}
+const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
+const preview=params.get('preview');
+const isPreview=inRange(preview);
+const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,viewYear:2026,viewMonth:11,busy:false};
+state.todayISO=isPreview?preview:state.realISO;
+state.lastISO=clamp(state.todayISO);
+state.currentISO=state.lastISO;
+function realOpen(iso){return inRange(iso)&&iso<=state.todayISO;}
+function setView(iso){const d=parse(iso);state.viewYear=d.getUTCFullYear();state.viewMonth=d.getUTCMonth();}
+function renderLeaf(el,iso){
+ const c=getCard(iso);
+ el.style.setProperty('--accent',c.palette.accent);el.style.setProperty('--grad-1',c.palette.g1);el.style.setProperty('--grad-2',c.palette.g2);el.style.setProperty('--grad-3',c.palette.g3);
+ const safe=escape,mark='<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+ const counter=c.year===2026?'Святкова картка '+(c.day-23)+' із 8':'День '+(Math.round((parse(c.iso)-parse('2027-01-01'))/UNIT)+1)+' із 365';
+ el.innerHTML=`<div class="art"><img src="${safe(c.image)}" alt="" loading="lazy" decoding="async" width="640" height="450"></div>
+ <div class="page-lower"><div class="glass"><div class="row"><div class="date"><span class="day">${c.day}</span><span class="month">${safe(c.month)}</span><span class="weekday">${safe(c.weekday)} · ${c.year}</span></div><p class="quote">${safe(c.quote)}</p></div><div class="little"><b>${safe(c.actionLabel||'Маленька радість дня')}</b><span>${safe(c.action)}</span></div><div class="footbrand"><span class="footbrand-left">${mark}<span>Цифровий виховний простір</span></span><span class="card-badge">${safe(c.badge||counter)}</span></div></div></div>`;
+ const img=el.querySelector('img');img?.addEventListener('error',()=>{img.hidden=true;},{once:true});
+}
+function renderControls(){
+ const before=state.todayISO<START;
+ $('prevBtn').disabled=state.busy||before||state.currentISO<=START;
+ const hasNext=!before&&realOpen(addDays(state.currentISO,1));
+ $('nextBtn').disabled=state.busy||!hasNext;
+ $('tearBtn').disabled=state.busy||!hasNext;
+ $('tearBtn').textContent=hasNext?'Відірвати аркуш ↘':before?'Старт 24 грудня 2026':state.currentISO===END?'Усі аркуші відкрито':'Наступний аркуш відкриється завтра';
+ $('todayBtn').hidden=before||state.currentISO===state.lastISO;
+ $('todayBtn').disabled=state.busy;
+ $('copy').disabled=state.busy;$('download').disabled=state.busy;
+ const msg=$('previewNote');
+ msg.hidden=!isPreview&&!before;
+ msg.textContent=isPreview?'Демо-перегляд: '+formatterDate(preview)+'. Не впливає на реальні дати відкриття.':before?'Календар відкриється 24 грудня 2026 року. Зараз показано приклад першої картки.':'';
+ $('fullLink').hidden=!embed;
+ if(embed&&isPreview)$('fullLink').href='./?preview='+preview;
+}
+function renderGrid(){
+ const y=state.viewYear,m=state.viewMonth;
+ $('monthTitle').textContent=months[m]+' '+y;$('seasonTag').textContent=season(y,m)[0];
+ $('prevMonthBtn').disabled=y===2026&&m===11;$('nextMonthBtn').disabled=y===2027&&m===11;
+ let markup=wd.map(w=>'<span class="w" aria-hidden="true">'+w+'</span>').join('');
+ const offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,total=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ markup+='<span class="blank" aria-hidden="true"></span>'.repeat(offset);
+ for(let day=1;day<=total;day++){
+  const iso=toISO(y,m,day),opened=realOpen(iso),selected=iso===state.currentISO,actual=iso===state.todayISO;
+  const label=escape(formatterDate(iso)+(!opened?', ще закрито':''));
+  if(opened)markup+='<button type="button" data-iso="'+iso+'" aria-label="'+label+'" aria-pressed="'+selected+'" '+(actual?'aria-current="date" ':'')+'class="'+[selected?'current':'unlocked',actual?'is-today':''].filter(Boolean).join(' ')+'">'+day+'</button>';
+  else markup+='<span class="locked" title="'+label+'">'+day+'</span>';
+ }
+ $('grid').innerHTML=markup;
+ $('grid').querySelectorAll('button[data-iso]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.iso,false)));
+}
+function renderAll(){
+ renderLeaf($('leafCurrent'),state.currentISO);renderControls();renderGrid();
+}
+function navigate(iso,tear=false){
+ if(embed||state.busy||!realOpen(iso)||iso===state.currentISO)return;
+ const current=$('leafCurrent'),under=$('leafUnder'),didTear=tear&&iso===addDays(state.currentISO,1);
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ state.busy=true;
+
+ // Update state before the animation. A new visit opens today.
+ state.currentISO=iso;setView(iso);renderControls();
+ function done(){
+  current.classList.remove('tearing','switching');under.classList.remove('visible');under.innerHTML='';
+  state.busy=false;renderAll();$('status').textContent='';refresh();
+ }
+ if(didTear&&!reduce){
+  renderLeaf(under,iso);const nextImage=under.querySelector('img');
+  const startTear=()=>{under.classList.add('visible');current.classList.add('tearing');setTimeout(done,560);};
+  // Load only the requested next illustration now. On a slow connection the
+  // gesture still continues promptly, instead of waiting indefinitely for art.
+  if(nextImage&&typeof nextImage.decode==='function'){
+   nextImage.loading='eager';Promise.race([nextImage.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,400))]).then(startTear);
+  }else startTear();
+ }else if(!reduce){current.classList.add('switching');setTimeout(done,90);}
+ else done();
+}
+function refresh(){
+ if(isPreview||state.busy)return;
+ const now=getKyivTodayISO();if(now===state.realISO)return;
+ const wasLatest=state.currentISO===state.lastISO;
+ state.realISO=state.todayISO=now;state.lastISO=clamp(now);
+
+ if(wasLatest||embed||!realOpen(state.currentISO)){state.currentISO=state.lastISO;setView(state.currentISO);}
+ renderAll();
+}
+function notify(message){$('status').textContent=message;}
+function shareText(){
+ const c=getCard(state.currentISO);
+ return 'Календар теплих моментів 2027 · '+formatterDate(c.iso)+'\n'+c.quote+'\n'+(c.actionLabel||'Маленька радість дня')+': '+c.action+'\n'+link+(isPreview?'\n(Демо-перегляд)':state.todayISO<START?'\n(Приклад картки)':'');
+}
+async function copy(){
+ try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(shareText());notify('Скопійовано!');}
+ catch{const text=document.createElement('textarea');text.value=shareText();text.style.position='fixed';text.style.opacity='0';document.body.append(text);text.select();let ok=false;try{ok=document.execCommand('copy')}catch{}text.remove();notify(ok?'Скопійовано!':'Не вдалося скопіювати. Виділи потрібний текст вручну.');}
+}
+function wrap(ctx,text,max){
+ const lines=[];let row='';for(const word of text.split(/\s+/)){const tmp=row?row+' '+word:word;if(row&&ctx.measureText(tmp).width>max){lines.push(row);row=word;}else row=tmp;}if(row)lines.push(row);return lines;
+}
+function fit(ctx,text,max,size,rows,weight=700){let lines;do{ctx.font=weight+' '+size+'px Arial';lines=wrap(ctx,text,max);if(lines.length<=rows||size<=24)break;size-=2;}while(true);return {size,lines};}
+function drawCover(ctx,img,x,y,w,h){
+ const ratio=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=w/ratio,sh=h/ratio;
+ ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);
+}
+function image(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
+async function download(){
+ if(state.busy)return;
+ const c=getCard(state.currentISO),btn=$('download');btn.disabled=true;
+ try{
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas');
+ ctx.fillStyle='#203740';ctx.fillRect(0,0,1080,1350);
+ ctx.textAlign='center';ctx.fillStyle='#f6f9f8';ctx.font='700 25px Arial';ctx.fillText('КАЛЕНДАР ТЕПЛИХ МОМЕНТІВ • '+c.year,540,46);ctx.textAlign='left';
+ const artwork=await image(c.image);drawCover(ctx,artwork,0,72,1080,600);
+ const gradient=ctx.createLinearGradient(0,670,1080,1350);gradient.addColorStop(0,c.palette.g1);gradient.addColorStop(.58,c.palette.g2);gradient.addColorStop(1,c.palette.g3);ctx.fillStyle=gradient;ctx.fillRect(0,672,1080,678);
+ ctx.fillStyle='#f7f5ef';ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(38,701,1004,613,28);ctx.fill();}else ctx.fillRect(38,701,1004,613);
+ ctx.fillStyle=c.palette.accent;ctx.font='700 126px Arial';ctx.fillText(String(c.day),77,850);
+ ctx.fillStyle='#152731';ctx.font='700 31px Arial';ctx.fillText(c.month,80,891);ctx.font='26px Arial';ctx.fillText(c.weekday,80,925);
+ ctx.strokeStyle='#d0d4d3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(258,752);ctx.lineTo(258,939);ctx.stroke();
+ const q=fit(ctx,c.quote,704,45,5);ctx.fillStyle='#152731';let y=760+q.size;
+ for(const l of q.lines){ctx.fillText(l,294,y);y+=q.size*1.2;}
+ const separator=Math.max(991,y+16);
+ ctx.strokeStyle=c.palette.accent;ctx.beginPath();ctx.moveTo(77,separator);ctx.lineTo(1000,separator);ctx.stroke();
+ ctx.fillStyle=c.palette.accent;ctx.font='700 29px Arial';ctx.fillText(c.actionLabel||'Маленька радість дня',77,separator+47);
+ const a=fit(ctx,c.action,925,32,Math.max(1,Math.floor((1260-separator-70)/39)),400);ctx.fillStyle='#152731';y=separator+78+a.size;
+ for(const l of a.lines){ctx.fillText(l,77,y);y+=a.size*1.22;}
+ ctx.save();ctx.translate(93,1273);ctx.rotate(-8*Math.PI/180);
+ for(const [x,y,col] of [[0,0,'#152731'],[16,0,'#ae2220'],[0,16,'#009846'],[16,16,'#ffed00']]){ctx.fillStyle=col;ctx.fillRect(x,y,13,13);}ctx.restore();
+ ctx.fillStyle='#536367';ctx.font='700 24px Arial';ctx.fillText('Цифровий виховний простір',137,1295);
+ ctx.textAlign='right';ctx.font='700 21px Arial';ctx.fillText(isPreview?'Демо-перегляд':state.todayISO<START?'Приклад':c.badge||String(c.year),1003,1295,440);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG');
+ const url=URL.createObjectURL(blob),aTag=document.createElement('a');aTag.href=url;aTag.download='nastrii-'+c.iso+'.png';document.body.append(aTag);aTag.click();aTag.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Картку збережено у PNG.');
+ }catch{notify('Не вдалося зберегти картку. Спробуй ще раз.');}finally{btn.disabled=state.busy;}
+}
+$('prevBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,-1)));
+$('nextBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
+$('tearBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
+$('todayBtn').addEventListener('click',()=>navigate(state.lastISO));
+$('prevMonthBtn').addEventListener('click',()=>{if(state.viewYear===2026&&state.viewMonth===11)return;if(--state.viewMonth<0){state.viewMonth=11;state.viewYear--;}renderGrid();});
+$('nextMonthBtn').addEventListener('click',()=>{if(state.viewYear===2027&&state.viewMonth===11)return;if(++state.viewMonth>11){state.viewMonth=0;state.viewYear++;}renderGrid();});
+$('copy').addEventListener('click',copy);$('download').addEventListener('click',download);
+document.addEventListener('keydown',e=>{if(embed||e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target?.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();navigate(addDays(state.currentISO,-1));}if(e.key==='ArrowRight'){e.preventDefault();navigate(addDays(state.currentISO,1),true);}});
+let touch=null;
+$('stack').addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+$('stack').addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+$('stack').addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>48&&Math.abs(dx)>1.3*Math.abs(dy))navigate(addDays(state.currentISO,dx<0?1:-1),dx<0);},{passive:true});
+if(embed)document.body.classList.add('embed');
+if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
+setView(state.currentISO);renderAll();
+setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
+if(embed&&window.parent!==window){
+ let old=0;
+ const emit=()=>{const h=Math.ceil(document.querySelector('.calendar').getBoundingClientRect().height)+2;if(h>=250&&h<=1500&&h!==old){old=h;window.parent.postMessage({type:'vykhovnyi-mood-calendar-height',height:h},'*');}};
+ if(typeof ResizeObserver==='function')new ResizeObserver(emit).observe(document.querySelector('.calendar'));
+ window.addEventListener('load',emit);window.addEventListener('resize',emit);emit();
+}
+})();

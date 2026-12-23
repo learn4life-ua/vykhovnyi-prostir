@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 460" width="1500" height="460">
+  <title>Цифровий виховний простір</title>
+  <g transform="translate(64 104) scale(2.52)">
+    <g transform="rotate(-8 50 50)"><rect width="45.45" height="45.45" fill="#e4ebef"/><rect x="54.55" width="45.45" height="45.45" fill="#ae2220"/><rect y="54.55" width="45.45" height="45.45" fill="#009846"/><rect x="54.55" y="54.55" width="45.45" height="45.45" fill="#ffed00"/></g>
+  </g>
+  <g fill="#e4ebef" font-family="Manrope, Arial, sans-serif" font-size="118" font-weight="750" letter-spacing="-2">
+    <text x="410" y="203">Цифровий</text>
+    <text x="410" y="340">виховний простір</text>
+  </g>
+</svg>
+
