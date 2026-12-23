@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вставка календаря для WordPress</title><link rel="icon" href="../../assets/brand/favicon.svg"><style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#152731;font:16px/1.6 Manrope,Arial,sans-serif}.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}h1{font-size:clamp(28px,5vw,44px);line-height:1.2;letter-spacing:-.04em;margin:12px 0}a{color:#007c3a;font-weight:800}.lead{color:#50645e;max-width:730px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.box{background:white;padding:18px;border-radius:18px;border:1px solid #dce6df;min-width:0}h2{font-size:22px;margin:0 0 12px;letter-spacing:-.03em}.sizes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.sizes button,.copy{min-height:44px;padding:9px 13px;border:1px solid #cbdcd0;border-radius:9px;background:white;color:#152731;font:700 13px Manrope,Arial;cursor:pointer}.sizes button[aria-pressed="true"],.copy{background:#007c3a;color:white;border-color:#007c3a}.demo{margin:auto;max-width:100%;width:530px}textarea{width:100%;min-height:290px;font:12px/1.5 monospace;border:1px solid #dce6df;background:#fafbfa;border-radius:9px;padding:10px;resize:vertical;overflow-wrap:normal}.copy:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e3b719;outline-offset:3px}.status{color:#007c3a;font-weight:700;font-size:13px;margin:8px 0 0;min-height:20px}.steps{font-size:14px;padding-left:20px;margin-bottom:16px}.note{color:#50645e;font-size:13px}@media(max-width:800px){.layout{display:block}.box{margin:12px 0}.wrap{width:calc(100% - 20px)}.box{padding:10px}.sizes{gap:5px}.sizes button{padding:8px 9px}}</style></head>
+<body><main class="wrap"><a href="./">← До календаря</a><h1>Картка дня для сайту</h1><p class="lead">Попередній перегляд вставки та готовий код HTML для Elementor. Картки змінюються автоматично, без оновлення сторінки WordPress.</p><div class="layout"><section class="box"><h2>Як виглядатиме віджет</h2><div class="sizes" aria-label="Ширина віджета"><button type="button" data-width="530" aria-pressed="true">530 px</button><button type="button" data-width="390" aria-pressed="false">390 px</button><button type="button" data-width="320" aria-pressed="false">320 px</button></div><div id="demo" class="demo"><iframe id="calendar" src="./?embed=1" allow="clipboard-write" title="Календар гарного настрою: картка дня" style="display:block;width:100%;height:550px;border:0;border-radius:18px"></iframe></div></section><section class="box"><h2>Код для Elementor</h2><ol class="steps"><li>Відкрий сторінку в Elementor.</li><li>Додай віджет HTML у потрібному місці.</li><li>Скопіюй увесь код і встав у віджет.</li></ol><button type="button" class="copy" id="copy">Скопіювати весь код</button><p class="status" id="status" role="status"></p><textarea id="code" readonly aria-label="Код HTML для вставки">&lt;!-- Вставити весь фрагмент у віджет HTML в Elementor. --&gt;
+&lt;div class="vykhovnyi-mood-embed" style="width:100%;max-width:530px;margin:0 auto"&gt;
+  &lt;iframe
+    src="https://learn4life-ua.github.io/vykhovnyi-prostir/tools/mood-calendar/?embed=1"
+    title="Календар гарного настрою 2027 - картка дня"
+    loading="lazy"
+    allow="clipboard-write"
+    style="display:block;width:100%;height:550px;border:0;border-radius:18px;background:transparent;"
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(function(){
+  var frame=document.currentScript.previousElementSibling.querySelector('iframe');
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://learn4life-ua.github.io'||e.source!==frame.contentWindow)return;
+    var d=e.data;
+    if(d&amp;&amp;d.type==='vykhovnyi-mood-calendar-height'&amp;&amp;Number.isFinite(d.height)&amp;&amp;d.height&gt;=250&amp;&amp;d.height&lt;=1500){
+      frame.style.height=(Math.ceil(d.height)+4)+'px';
+    }
+  });
+})();
+&lt;/script&gt;
+</textarea><p class="note">Код однаковий для головної сторінки та розділу психолога. Висота підлаштовується під зміст картки. Посилання на повний календар уже вбудоване.</p></section></div></main><script>
+const demo=document.querySelector('#demo'),frame=document.querySelector('#calendar');window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d&&d.type==='vykhovnyi-mood-calendar-height'&&Number.isFinite(d.height)&&d.height>=250&&d.height<=1500)frame.style.height=(Math.ceil(d.height)+4)+'px'});document.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{demo.style.width=b.dataset.width+'px';document.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});document.getElementById('copy').onclick=async()=>{const field=document.getElementById('code'),status=document.getElementById('status');try{await navigator.clipboard.writeText(field.value);status.textContent='Код скопійовано!'}catch{field.select();status.textContent='Виділено весь код. Скопіюй його вручну.'}};
+</script></body></html>
