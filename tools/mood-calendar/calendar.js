@@ -33,7 +33,7 @@ function getKyivTodayISO(){
  const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(p=>[p.type,p.value]));
  return `${parts.year}-${parts.month}-${parts.day}`;
 }
-function season(y,m){return y===2026?['святкові дні','festive'] : m===11||m<2?['зима','winter']:m<5?['весна','spring']:m<8?['літо','summer']:['осінь','autumn'];}
+function season(y,m){return y===2026?['святковий старт','festive'] : m===11||m<2?['зима','winter']:m<5?['весна','spring']:m<8?['літо','summer']:['осінь','autumn'];}
 function getCard(iso){
  const d=parse(iso),m=d.getUTCMonth(),y=d.getUTCFullYear(),card=DATA[iso];
  if(!card||!/^[-a-zA-Z0-9_]+$/.test(card.art))throw Error('Неповна картка: '+iso);
@@ -232,7 +232,16 @@ $('stack').addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.tou
 $('stack').addEventListener('touchcancel',()=>{touch=null;},{passive:true});
 $('stack').addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>48&&Math.abs(dx)>1.3*Math.abs(dy))navigate(addDays(state.currentISO,dx<0?1:-1),dx<0);},{passive:true});
 if(embed)document.body.classList.add('embed');
-if(fullEmbed)document.body.classList.add('full-embed');
+if(fullEmbed){
+ document.body.classList.add('full-embed');
+ const card=document.querySelector('.calendar');
+ const side=document.querySelector('.layout > div');
+ const controls=[...card.querySelectorAll(':scope > .controls,:scope > .share-tools,:scope > .status,:scope > .quick-bar,:scope > .help')];
+ const panel=document.createElement('div');panel.className='embed-tools';side.append(panel);
+ const mq=window.matchMedia('(min-width:801px)');
+ function placeControls(){if(mq.matches){panel.append(...controls);panel.hidden=false;}else{card.append(...controls);panel.hidden=true;}}
+ placeControls();mq.addEventListener('change',placeControls);
+}
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
 setView(state.currentISO);renderAll();
 setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
