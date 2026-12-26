@@ -5,6 +5,7 @@ const DATA=window.MOOD_CARDS_DATA;
 const revisedArt=new Set(["f24","ua_extra_lantern","d20270226","d20270503","d20270509","d20270518","d20270624","d20270628","d20270810","d20270930","d20271231"]);
 const params=new URLSearchParams(location.search);
 const embed=params.get('embed')==='1';
+const fullEmbed=params.get('embed')==='full';
 const link='https://learn4life-ua.github.io/vykhovnyi-prostir/tools/mood-calendar/';
 const $=id=>document.getElementById(id);
 const months=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
@@ -231,9 +232,17 @@ $('stack').addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.tou
 $('stack').addEventListener('touchcancel',()=>{touch=null;},{passive:true});
 $('stack').addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>48&&Math.abs(dx)>1.3*Math.abs(dy))navigate(addDays(state.currentISO,dx<0?1:-1),dx<0);},{passive:true});
 if(embed)document.body.classList.add('embed');
+if(fullEmbed)document.body.classList.add('full-embed');
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
 setView(state.currentISO);renderAll();
 setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
+if(fullEmbed&&window.parent!==window){
+ let old=0;
+ const wrap=document.querySelector('.wrap');
+ const emit=()=>{const h=Math.ceil(wrap.getBoundingClientRect().height)+4;if(h>=250&&h<=3000&&h!==old){old=h;window.parent.postMessage({type:'vykhovnyi-mood-calendar-full-height',height:h},'https://vykhovna.agrokoledg.poltava.ua');}};
+ if(typeof ResizeObserver==='function')new ResizeObserver(emit).observe(wrap);
+ window.addEventListener('load',emit);window.addEventListener('resize',emit);emit();
+}
 if(embed&&window.parent!==window){
  let old=0;
  const emit=()=>{const h=Math.ceil(document.querySelector('.calendar').getBoundingClientRect().height)+2;if(h>=250&&h<=1500&&h!==old){old=h;window.parent.postMessage({type:'vykhovnyi-mood-calendar-height',height:h},'*');}};
