@@ -83,13 +83,32 @@ footer.vp-footer{background:#152731;color:#c3d3d6;border:0;border-top:1px solid 
 @media(max-width:900px){.hub-hero,.hub-main{width:calc(100% - 44px)}}
 @media(max-width:650px){.hub-hero,.hub-main{width:calc(100% - 32px)}.hub-hero{padding:20px;margin-top:20px}.hub-main{padding:16px 0 35px}.hub-main .panel{padding:19px 16px}.hub-hero h1{font-size:clamp(25px,6vw,32px)}} 
 @media print{.hub-hero{box-shadow:none}.hub-main{width:100%}}
+
+.hub-wellbeing .choice span{border:1px solid #c1cdd0;border-radius:4px;background:#fff}
+.hub-wellbeing .choice:hover span{background:#f4f7f9}
+.hub-wellbeing .choice input:checked+span{border:2px solid #355565;background:#e8f0f5;color:#152731;padding:11px 13px;font-weight:700}
+.hub-wellbeing .choice input:checked+span:before{border-color:#355565}
+.hub-wellbeing .choice span:before{border-color:#8198a4}
+.hub-wellbeing .panel{border-top-color:#355565}
+.hub-wellbeing button:not(.secondary):not(.quiet){background:#355565;border-color:#355565;color:#fff}
+.hub-wellbeing .secondary{color:#355565;background:#fff;border-color:#355565}
+.hub-wellbeing .quiet{background:transparent;color:#54646b;border-color:transparent}
+.hub-wellbeing progress{accent-color:#355565;background:#e8f0f5}
+.hub-wellbeing progress::-webkit-progress-bar{background:#e8f0f5}
+.hub-wellbeing progress::-webkit-progress-value{background:#355565}
+.hub-wellbeing progress::-moz-progress-bar{background:#355565}
+.hub-wellbeing .score,.hub-wellbeing .total strong{color:#355565}
+.hub-wellbeing .track{background:#e8f0f5}
+.hub-wellbeing .fill{background:#648496}
+.hub-wellbeing .total,.hub-wellbeing .note{background:#f4f7f9;border-color:#dce5e8}
+.hub-wellbeing .vp-context{display:block;max-width:860px;margin:0 auto 16px}
 </style>
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg?v=20261226-3">
 </head>
 <body>
 <header class="vp-header"><div class="vp-nav"><a class="vp-brand" href="../index.html"><img class="vp-logo" src="../assets/brand/logo-horizontal-inverse.svg" alt="Цифровий виховний простір" width="1500" height="460"><small>ВСП «АЕФК ПДАУ»</small></a><nav class="vp-menu" aria-label="Основна навігація"><a href="../index.html#materials">Матеріали</a><a href="../index.html#tools">Інструменти</a><a href="../index.html#about">Про простір</a></nav></div></header>
 <section class="hub-hero"><div class="hub-hero-inner"><div class="hub-accent" aria-hidden="true"></div><h1>Психологічне благополуччя</h1><p class="lead">Простір для самопізнання, турботи про себе та розуміння власних переживань.</p></div></section>
-<main class="hub-main hub-wellbeing">
+<main class="hub-main hub-wellbeing"><a class="vp-context" href="../tools/psychological-support/">← До каталогу вправ</a>
 <section id="intro" class="panel" aria-labelledby="intro-title">
 <h2 id="intro-title">Що викликає у мене занепокоєння?</h2>
 <p>Хвилюватися час від часу - цілком природно. Ця вправа допоможе краще зрозуміти, які ситуації викликають у тебе занепокоєння: під час навчання, спілкування або коли ти думаєш про себе.</p>
