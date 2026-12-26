@@ -239,8 +239,10 @@ if(fullEmbed){
  const controls=[...card.querySelectorAll(':scope > .controls,:scope > .share-tools,:scope > .status,:scope > .quick-bar,:scope > .help')];
  const panel=document.createElement('div');panel.className='embed-tools';side.append(panel);
  const mq=window.matchMedia('(min-width:801px)');
- function placeControls(){if(mq.matches){panel.append(...controls);panel.hidden=false;}else{card.append(...controls);panel.hidden=true;}}
+ let parentWidth=null;
+ function placeControls(){if((parentWidth===null?mq.matches:parentWidth>=801)){panel.append(...controls);panel.hidden=false;}else{card.append(...controls);panel.hidden=true;}}
  placeControls();mq.addEventListener('change',placeControls);
+ window.addEventListener('message',e=>{const d=e.data;if(e.origin!=='https://vykhovna.agrokoledg.poltava.ua'||e.source!==window.parent||!d||d.type!=='vykhovnyi-mood-calendar-width'||!Number.isFinite(d.width)||d.width<240||d.width>1800)return;parentWidth=Math.floor(d.width);document.body.style.setProperty('--embed-width',parentWidth+'px');document.body.classList.toggle('embed-narrow',parentWidth<=480);placeControls();});
 }
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
 setView(state.currentISO);renderAll();

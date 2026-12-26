@@ -994,7 +994,27 @@
     .row{grid-template-columns:minmax(0,92px) minmax(0,1fr)}
     .quote,.little span,.card-badge{overflow-wrap:anywhere}
     .card-badge{text-align:right}
-    body.full-embed{min-height:0;background:transparent}
+    body.full-embed{min-height:0;background:transparent;width:min(100%,var(--embed-width,100%));max-width:100%;overflow-x:hidden}
+    body.full-embed.embed-narrow .layout{grid-template-columns:minmax(0,525px);gap:24px}
+    body.full-embed.embed-narrow .wrap{padding:8px 4px 14px}
+    body.full-embed.embed-narrow .calendar{padding:0 4px 12px}
+    body.full-embed.embed-narrow .cal-top{height:26px;font-size:9px}
+    body.full-embed.embed-narrow .page-lower{padding:9px}
+    body.full-embed.embed-narrow .glass{padding:11px 10px;border-radius:13px}
+    body.full-embed.embed-narrow .row{grid-template-columns:minmax(0,58px) minmax(0,1fr);gap:8px}
+    body.full-embed.embed-narrow .date{padding-right:8px;font-size:11px}
+    body.full-embed.embed-narrow .day{font-size:42px}
+    body.full-embed.embed-narrow .weekday{font-size:11px}
+    body.full-embed.embed-narrow .quote{font-size:17px;line-height:1.29;overflow-wrap:anywhere}
+    body.full-embed.embed-narrow .little{font-size:13px;margin-top:12px;padding-top:10px}
+    body.full-embed.embed-narrow .little b{font-size:12px}
+    body.full-embed.embed-narrow .footbrand{margin-top:10px;font-size:9px}
+    body.full-embed.embed-narrow .controls{margin-top:23px;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+    body.full-embed.embed-narrow .controls .tear{font-size:13px;padding:0 4px}
+    body.full-embed.embed-narrow .help{font-size:11px}
+    body.full-embed.embed-narrow .side{padding:15px;margin:0 3px}
+    body.full-embed.embed-narrow .monthrow{flex-wrap:wrap}
+    body.full-embed.embed-narrow .share-tools button{padding:7px 8px}
     body.full-embed header,body.full-embed .intro{display:none}
     body.full-embed .wrap{padding:12px 16px 18px;width:100%}
     body.full-embed .embed-tools{margin:18px 0 0;min-width:0}
@@ -1093,6 +1113,6 @@
 
   <noscript><p>Для відкриття щоденної картки потрібно увімкнути JavaScript.</p></noscript>
   <script src="cards-data.js" defer></script>
-  <script src="calendar.js?v=20261226-layout" defer></script>
+  <script src="calendar.js?v=20261226-mobile" defer></script>
 </body>
 </html>
