@@ -232,8 +232,8 @@ $('stack').addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.tou
 $('stack').addEventListener('touchcancel',()=>{touch=null;},{passive:true});
 $('stack').addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>48&&Math.abs(dx)>1.3*Math.abs(dy))navigate(addDays(state.currentISO,dx<0?1:-1),dx<0);},{passive:true});
 if(embed)document.body.classList.add('embed');
-if(fullEmbed){
- document.body.classList.add('full-embed');
+if(!embed){
+ if(fullEmbed)document.body.classList.add('full-embed');
  const card=document.querySelector('.calendar');
  const side=document.querySelector('.layout > div');
  const controls=[...card.querySelectorAll(':scope > .controls,:scope > .share-tools,:scope > .status,:scope > .quick-bar,:scope > .help')];
@@ -242,7 +242,7 @@ if(fullEmbed){
  let parentWidth=null;
  function placeControls(){if((parentWidth===null?mq.matches:parentWidth>=801)){panel.append(...controls);panel.hidden=false;}else{card.append(...controls);panel.hidden=true;}}
  placeControls();mq.addEventListener('change',placeControls);
- window.addEventListener('message',e=>{const d=e.data;if(e.origin!=='https://vykhovna.agrokoledg.poltava.ua'||e.source!==window.parent||!d||d.type!=='vykhovnyi-mood-calendar-width'||!Number.isFinite(d.width)||d.width<240||d.width>1800)return;parentWidth=Math.floor(d.width);document.body.style.setProperty('--embed-width',parentWidth+'px');document.body.classList.toggle('embed-narrow',parentWidth<=480);placeControls();});
+ if(fullEmbed)window.addEventListener('message',e=>{const d=e.data;if(e.origin!=='https://vykhovna.agrokoledg.poltava.ua'||e.source!==window.parent||!d||d.type!=='vykhovnyi-mood-calendar-width'||!Number.isFinite(d.width)||d.width<240||d.width>1800)return;parentWidth=Math.floor(d.width);document.body.style.setProperty('--embed-width',parentWidth+'px');document.body.classList.toggle('embed-narrow',parentWidth<=480);placeControls();});
 }
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
 setView(state.currentISO);renderAll();
