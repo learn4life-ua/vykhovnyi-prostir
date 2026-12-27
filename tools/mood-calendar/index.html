@@ -55,6 +55,7 @@
     }
 
     button:focus-visible,
+    select:focus-visible,
     a:focus-visible {
       outline: 2px solid var(--brand-green);
       outline-offset: 2px;
@@ -191,6 +192,7 @@
        ========================================================================== */
     .calendar {
       min-width: 0;
+      scroll-margin-top: 10px;
       position: relative;
       padding: 0 6px 16px;
       perspective: 1300px;
@@ -574,6 +576,14 @@
       box-shadow: 0 8px 24px rgba(21, 39, 49, 0.04);
     }
 
+    .side-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     .side h2 {
       margin: 0;
       font-size: 21px;
@@ -587,30 +597,24 @@
       margin: 4px 0 18px;
     }
 
-    .monthrow {
-      display: flex;
+    .month-nav {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       padding: 10px 0;
       border-top: 1px solid #eef1ec;
       border-bottom: 1px solid #e8ebe6;
     }
 
-    .month-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .month-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      min-width: 0;
+      height: 42px;
+      border-radius: 9px;
       background: #f4f6f3;
       color: var(--ink);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 21px;
       display: grid;
       place-items: center;
       transition: background-color 0.15s ease;
@@ -625,10 +629,32 @@
       cursor: default;
     }
 
-    .month-title {
-      font-size: 14px;
-      font-weight: 800;
+    .month-select {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 6px;
+      border: 1px solid #c9d8ce;
+      border-radius: 9px;
+      background-color: #fff;
       color: var(--ink);
+      font: 700 16px var(--font-sans);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .month-select:hover {
+      border-color: var(--brand-green);
+    }
+
+    @media (max-width: 370px) {
+      .month-nav { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 4px; }
+      .month-select { padding: 0 2px; }
+    }
+
+    @media (max-width: 315px) {
+      .month-nav { grid-template-columns: 1fr 1fr; }
+      .month-select { grid-area: 1 / 1 / 2 / 3; }
     }
 
     .season-tag {
@@ -979,6 +1005,7 @@
     .share-tools{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:11px}
     .share-tools button,.full-link{min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:8px 11px;border:1px solid #d5ded3;background:white;color:#152731;border-radius:9px;text-decoration:none;text-align:center}
     .share-tools button:hover,.full-link:hover{background:#e5eee8}
+    #manualCopy{width:100%;min-width:0;padding:9px;border:1px solid #c9d8ce;border-radius:9px;color:var(--ink);font:16px var(--font-sans);resize:vertical}
     .full-link{color:white;background:#007e42;border-color:#007e42}
     .full-link:hover{background:#006531;color:white}
     .full-link[hidden]{display:none!important}
@@ -1013,7 +1040,6 @@
     body.full-embed.embed-narrow .controls .tear{font-size:13px;padding:0 4px}
     body.full-embed.embed-narrow .help{font-size:11px}
     body.full-embed.embed-narrow .side{padding:15px;margin:0 3px}
-    body.full-embed.embed-narrow .monthrow{flex-wrap:wrap}
     body.full-embed.embed-narrow .share-tools button{padding:7px 8px}
     body.full-embed header,body.full-embed .intro{display:none}
     body.full-embed .wrap{padding:12px 16px 18px;width:100%}
@@ -1088,7 +1114,8 @@
         </div>
 
         <div class="share-tools">
-          <button type="button" id="copy">Скопіювати картку</button><div class="save-wrap" id="saveWrap"><button type="button" id="download" aria-expanded="false" aria-controls="saveOptions">Зберегти картку <span aria-hidden="true">⌄</span></button><div class="save-options" id="saveOptions" hidden><button type="button" id="saveCard"><span>Картка</span><small>1080 × 1350</small></button><button type="button" id="saveStory"><span>Історія</span><small>1080 × 1920</small></button></div></div><a class="full-link" id="fullLink" hidden href="./" target="_blank" rel="noopener">Весь календар ↗</a>
+          <button type="button" id="copy" title="Скопіювати текст і посилання на цей день">Скопіювати картку</button><div class="save-wrap" id="saveWrap"><button type="button" id="download" aria-expanded="false" aria-controls="saveOptions">Зберегти картку <span aria-hidden="true">⌄</span></button><div class="save-options" id="saveOptions" hidden><button type="button" id="saveCard"><span>Картка</span><small>1080 × 1350</small></button><button type="button" id="saveStory"><span>Історія</span><small>1080 × 1920</small></button></div></div><a class="full-link" id="fullLink" hidden href="./" target="_blank" rel="noopener">Весь календар ↗</a>
+          <textarea id="manualCopy" rows="4" readonly hidden aria-label="Текст і посилання на картку для копіювання"></textarea>
         </div>
         <div class="status" id="status" role="status"></div>
         <div class="quick-bar">
@@ -1101,22 +1128,22 @@
       <!-- Права колонка: сітка днів та налаштування перегляду -->
       <div>
         <aside class="side" aria-label="Календар днів">
-          <h2>Календар днів</h2>
-          <p class="muted">Обирай будь-який день</p>
-
-          <div class="monthrow">
-            <div class="month-nav">
-              <button type="button" class="month-btn" id="prevMonthBtn" aria-label="Попередній місяць">‹</button>
-              <span class="month-title" id="monthTitle">Грудень 2026</span>
-              <button type="button" class="month-btn" id="nextMonthBtn" aria-label="Наступний місяць">›</button>
-            </div>
+          <div class="side-heading">
+            <h2>Календар днів</h2>
             <span class="season-tag" id="seasonTag">святковий старт</span>
+          </div>
+          <p class="muted">Обери місяць, а потім день</p>
+
+          <div class="month-nav">
+            <button type="button" class="month-btn" id="prevMonthBtn" aria-label="Попередній місяць">‹</button>
+            <select class="month-select" id="monthSelect" aria-label="Місяць і рік" aria-controls="grid"></select>
+            <button type="button" class="month-btn" id="nextMonthBtn" aria-label="Наступний місяць">›</button>
           </div>
 
           <div class="grid" id="grid" role="group" aria-label="Дні місяця"></div>
 
-          <div class="note" id="kyivNote">
-            Календар відкривається на сьогоднішній даті. Інші дні можна переглядати вільно
+          <div class="note">
+            Щоб поділитися цим днем, натисни «Скопіювати картку». Разом із текстом скопіюється посилання.
           </div>
         </aside>
       </div>
@@ -1125,6 +1152,6 @@
 
   <noscript><p>Для відкриття щоденної картки потрібно увімкнути JavaScript.</p></noscript>
   <script src="cards-data.js" defer></script>
-  <script src="calendar.js?v=20261227-preview-date" defer></script>
+  <script src="calendar.js?v=20261227-day-links" defer></script>
 </body>
 </html>

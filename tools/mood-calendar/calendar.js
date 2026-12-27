@@ -57,12 +57,31 @@ function getCard(iso){
 const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const preview=params.get('preview');
 const isPreview=inRange(preview);
-const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,viewYear:2026,viewMonth:11,busy:false,saving:false};
+const linkedDay=params.get('date');
+const hasLinkedDay=!isPreview&&inRange(linkedDay);
+const monthIds=[...new Set(Object.keys(DATA||{}).map(iso=>iso.slice(0,7)))].sort();
+const monthSelect=$('monthSelect');
+const card=document.querySelector('.calendar');
+const state={realISO:getKyivTodayISO(),todayISO:'',lastISO:'',currentISO:START,viewMonth:'',followToday:!hasLinkedDay,busy:false,saving:false};
 state.todayISO=isPreview?preview:state.realISO;
 state.lastISO=clamp(state.todayISO);
-state.currentISO=state.lastISO;
+state.currentISO=hasLinkedDay?linkedDay:state.lastISO;
 function realOpen(iso){return inRange(iso);}
-function setView(iso){const d=parse(iso);state.viewYear=d.getUTCFullYear();state.viewMonth=d.getUTCMonth();}
+function setView(iso){state.viewMonth=iso.slice(0,7);}
+function changeMonth(id){
+ if(state.busy||!monthIds.includes(id))return;
+ state.viewMonth=id;renderGrid();
+}
+function updateAddress(){
+ if(embed||fullEmbed||!window.history?.replaceState)return;
+ const url=new URL(location.href);
+ url.searchParams.delete(isPreview?'date':'preview');
+ if(isPreview)url.searchParams.set('preview',state.currentISO);
+ else if(state.followToday)url.searchParams.delete('date');
+ else url.searchParams.set('date',state.currentISO);
+ // A restricted frame must still allow card navigation.
+ try{window.history.replaceState(window.history.state,'',url);}catch{}
+}
 function renderLeaf(el,iso){
  const c=getCard(iso);
  el.style.setProperty('--accent',c.palette.accent);el.style.setProperty('--grad-1',c.palette.g1);el.style.setProperty('--grad-2',c.palette.g2);el.style.setProperty('--grad-3',c.palette.g3);
@@ -83,12 +102,18 @@ function renderControls(){
  $('todayBtn').textContent=isPreview?'До початкової дати':before?'До першої картки':state.todayISO>END?'До останньої картки':'Повернутися до сьогодні';
  $('todayBtn').disabled=state.busy;
  $('copy').disabled=state.busy;$('download').disabled=state.busy||state.saving;
- if(state.busy)closeSaveOptions();
+ monthSelect.disabled=state.busy;
+ if(state.busy){
+  $('prevMonthBtn').disabled=$('nextMonthBtn').disabled=true;
+  closeSaveOptions();
+ }
 }
 function renderGrid(){
- const y=state.viewYear,m=state.viewMonth;
- $('monthTitle').textContent=months[m]+' '+y;$('seasonTag').textContent=season(y,m)[0];
- $('prevMonthBtn').disabled=y===2026&&m===11;$('nextMonthBtn').disabled=y===2027&&m===11;
+ const first=parse(state.viewMonth+'-01'),y=first.getUTCFullYear(),m=first.getUTCMonth();
+ monthSelect.value=state.viewMonth;
+ $('seasonTag').textContent=season(y,m)[0];
+ $('prevMonthBtn').disabled=state.viewMonth===monthIds[0];
+ $('nextMonthBtn').disabled=state.viewMonth===monthIds[monthIds.length-1];
  let markup=wd.map(w=>'<span class="w" aria-hidden="true">'+w+'</span>').join('');
  const offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,total=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  markup+='<span class="blank" aria-hidden="true"></span>'.repeat(offset);
@@ -99,27 +124,38 @@ function renderGrid(){
   else markup+='<span class="locked" title="'+label+'">'+day+'</span>';
  }
  $('grid').innerHTML=markup;
- $('grid').querySelectorAll('button[data-iso]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.iso,false)));
+ $('grid').querySelectorAll('button[data-iso]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.iso,false,'grid')));
 }
 function renderAll(){
  renderLeaf($('leafCurrent'),state.currentISO);
+ $('manualCopy').hidden=true;
  if(isPreview){
   $('previewNote').textContent='Демо-перегляд: '+formatterDate(state.currentISO);
-  if(embed)$('fullLink').href='./?preview='+state.currentISO;
  }
+ if(embed)$('fullLink').href='./?'+(isPreview?'preview':'date')+'='+state.currentISO;
  renderControls();renderGrid();
 }
-function navigate(iso,tear=false){
- if(embed||state.busy||!realOpen(iso)||iso===state.currentISO)return;
+function revealSelection(source,reduce){
+ if(!source)return;
+ // When the controls sit below the card, the day picker is further down the page.
+ if(card.contains($('prevBtn'))){
+  card.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+ }else if(source==='grid'){
+  $('grid').querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
+ }
+}
+function navigate(iso,tear=false,source=''){
+ if(embed||state.busy||!realOpen(iso))return;
  const current=$('leafCurrent'),under=$('leafUnder'),didTear=tear&&iso===addDays(state.currentISO,1);
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(iso===state.currentISO){revealSelection(source,reduce);return;}
  state.busy=true;
-
- // Update state before the animation. A new visit opens today.
+ state.followToday=iso===state.lastISO;
  state.currentISO=iso;setView(iso);renderControls();
  function done(){
   current.classList.remove('tearing','switching');under.classList.remove('visible');under.innerHTML='';
   state.busy=false;renderAll();$('status').textContent='';refresh();
+  updateAddress();revealSelection(source,reduce);
  }
  if(didTear&&!reduce){
   renderLeaf(under,iso);const nextImage=under.querySelector('img');
@@ -135,20 +171,29 @@ function navigate(iso,tear=false){
 function refresh(){
  if(isPreview||state.busy)return;
  const now=getKyivTodayISO();if(now===state.realISO)return;
- const wasLatest=state.currentISO===state.lastISO;
  state.realISO=state.todayISO=now;state.lastISO=clamp(now);
 
- if(wasLatest||embed||!realOpen(state.currentISO)){state.currentISO=state.lastISO;setView(state.currentISO);}
+ if(state.followToday||!realOpen(state.currentISO)){state.currentISO=state.lastISO;setView(state.currentISO);}
  renderAll();
 }
 function notify(message){$('status').textContent=message;}
 function shareText(){
  const c=getCard(state.currentISO);
- return 'Календар теплих моментів 2027 · '+formatterDate(c.iso)+'\n'+c.quote+'\n'+(c.actionLabel||'Маленька радість дня')+': '+c.action+'\n'+link+(isPreview?'\n(Демо-перегляд)':'');
+ return 'Календар теплих моментів 2027 · '+formatterDate(c.iso)+'\n'+c.quote+'\n'+(c.actionLabel||'Маленька радість дня')+': '+c.action+'\n'+link+'?date='+c.iso;
 }
 async function copy(){
- try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(shareText());notify('Скопійовано!');}
- catch{const text=document.createElement('textarea');text.value=shareText();text.style.position='fixed';text.style.opacity='0';document.body.append(text);text.select();let ok=false;try{ok=document.execCommand('copy')}catch{}text.remove();notify(ok?'Скопійовано!':'Не вдалося скопіювати. Виділи потрібний текст вручну.');}
+ const day=state.currentISO,text=shareText(),field=$('manualCopy');
+ let copied=false;
+ try{await navigator.clipboard.writeText(text);copied=true;}
+ catch{
+  if(day!==state.currentISO)return;
+  field.value=text;field.hidden=false;field.focus({preventScroll:true});field.select();
+  try{copied=document.execCommand('copy');}catch{}
+  if(copied)$('copy').focus({preventScroll:true});
+ }
+ if(day!==state.currentISO)return;
+ field.hidden=copied;
+ notify(copied?'Текст і посилання скопійовано!':'Скопіюй виділений текст і посилання вручну.');
 }
 function wrap(ctx,text,max){
  const lines=[];let row='';for(const word of text.split(/\s+/)){const tmp=row?row+' '+word:word;if(row&&ctx.measureText(tmp).width>max){lines.push(row);row=word;}else row=tmp;}if(row)lines.push(row);return lines;
@@ -234,9 +279,10 @@ async function download(format){
 $('prevBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,-1)));
 $('nextBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
 $('tearBtn').addEventListener('click',()=>navigate(addDays(state.currentISO,1),true));
-$('todayBtn').addEventListener('click',()=>navigate(state.lastISO));
-$('prevMonthBtn').addEventListener('click',()=>{if(state.viewYear===2026&&state.viewMonth===11)return;if(--state.viewMonth<0){state.viewMonth=11;state.viewYear--;}renderGrid();});
-$('nextMonthBtn').addEventListener('click',()=>{if(state.viewYear===2027&&state.viewMonth===11)return;if(++state.viewMonth>11){state.viewMonth=0;state.viewYear++;}renderGrid();});
+$('todayBtn').addEventListener('click',()=>navigate(state.lastISO,false,'return'));
+$('prevMonthBtn').addEventListener('click',()=>changeMonth(monthIds[monthSelect.selectedIndex-1]));
+$('nextMonthBtn').addEventListener('click',()=>changeMonth(monthIds[monthSelect.selectedIndex+1]));
+monthSelect.addEventListener('change',()=>changeMonth(monthSelect.value));
 $('copy').addEventListener('click',copy);$('download').addEventListener('click',toggleSaveOptions);
 $('saveCard').addEventListener('click',()=>download('card'));$('saveStory').addEventListener('click',()=>download('story'));
 document.addEventListener('click',e=>{if(!$('saveWrap').contains(e.target))closeSaveOptions();});
@@ -249,7 +295,6 @@ $('stack').addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)r
 if(embed)document.body.classList.add('embed');
 if(!embed){
  if(fullEmbed)document.body.classList.add('full-embed');
- const card=document.querySelector('.calendar');
  const side=document.querySelector('.layout > div');
  const controls=[...card.querySelectorAll(':scope > .controls,:scope > .share-tools,:scope > .status,:scope > .quick-bar,:scope > .help')];
  const panel=document.createElement('div');panel.className='embed-tools';side.append(panel);
@@ -260,8 +305,11 @@ if(!embed){
  if(fullEmbed)window.addEventListener('message',e=>{const d=e.data;if(e.origin!=='https://vykhovna.agrokoledg.poltava.ua'||e.source!==window.parent||!d||d.type!=='vykhovnyi-mood-calendar-width'||!Number.isFinite(d.width)||d.width<240||d.width>1800)return;parentWidth=Math.floor(d.width);document.body.style.setProperty('--embed-width',parentWidth+'px');document.body.classList.toggle('embed-narrow',parentWidth<=480);placeControls();});
 }
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
+for(const id of monthIds){
+ const d=parse(id+'-01');
+ monthSelect.append(new Option(months[d.getUTCMonth()]+' '+d.getUTCFullYear(),id));
+}
 $('previewNote').hidden=!isPreview;
-$('kyivNote').hidden=isPreview;
 $('fullLink').hidden=!embed;
 setView(state.currentISO);renderAll();
 setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
