@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Щоденна загальнонаціональна хвилина мовчання о 9:00 за київським часом.">
+<title>Загальнонаціональна хвилина мовчання</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#152731;color:#f4f1e9;font-family:Manrope,Inter,system-ui,Arial,sans-serif;line-height:1.5}
+#memory{min-height:100vh;display:grid;place-items:center;padding:20px 22px;background:radial-gradient(ellipse at 50% 12%,#32464a 0,transparent 63%),#152731;text-align:center}
+.content{width:min(100%,760px);margin:auto;display:grid;justify-items:center;gap:10px}
+.label{margin:0;color:#cbd7d7;font-size:13px;font-weight:600;letter-spacing:.045em}
+.candle{width:45px;height:65px;color:#f2d28a;flex:none}
+h1{margin:0;font-size:clamp(20px,4.2vw,32px);line-height:1.22;font-weight:700;letter-spacing:-.018em}
+.lead{margin:0;color:#dae2e0;font-size:clamp(14px,2.5vw,17px);max-width:580px}
+.time{font-variant-numeric:tabular-nums;font-size:clamp(30px,8vw,46px);line-height:1.06;font-weight:600;letter-spacing:.045em;color:#f2d28a;margin:3px 0}
+.caption{font-size:13px;color:#cbd7d7;margin:0}
+.progress{width:min(260px,90%);height:3px;background:#ffffff21;overflow:hidden;margin:3px auto 0;display:none}
+.progress i{display:block;width:100%;height:100%;background:#ebce8a;transform-origin:left}
+#memory.active .progress{display:block}
+.flag{display:flex;width:46px;height:5px;margin-top:3px}.flag i{width:50%;background:#668dce}.flag i+i{background:#e9c75f}
+.demo{font-size:12px;color:#f2d28a;border:1px solid #f2d28a66;padding:3px 9px;margin:0}
+[hidden]{display:none!important}
+@media(max-width:420px){#memory{padding:18px 12px}.content{gap:8px}.candle{width:36px;height:52px}}
+@media(max-height:350px){#memory{padding:12px 14px}.content{gap:6px}.candle{width:34px;height:48px}.time{font-size:32px}}
+</style>
+</head>
+<body>
+<main id="memory">
+  <div class="content">
+    <p class="demo" id="demo" hidden>Демонстраційний режим</p>
+    <svg class="candle" viewBox="0 0 48 72" aria-hidden="true" fill="none"><path d="M24 4c8 11 13 17 10 24-2 6-10 10-17 5-10-7-4-17 3-23 1 6 3 7 4 8 1-5 2-9 0-14Z" fill="#f0c879"/><path d="M24 22c5 6 6 9 3 12-2 2-7 0-7-4 0-2 2-5 4-8Z" fill="#fff1c8"/><path d="M24 35v6" stroke="#f3e5c3" stroke-width="2"/><rect x="12" y="42" width="24" height="25" rx="3" fill="#e4d3af"/><path d="M8 68h32" stroke="#bdb19a" stroke-width="2" stroke-linecap="round"/></svg>
+    <p class="label">Щодня о 09:00 · за часом Києва</p>
+    <h1>Загальнонаціональна хвилина мовчання</h1>
+    <p id="message" class="lead" role="status">Вшановуємо пам’ять усіх, чиє життя забрала російська агресія проти України.</p>
+    <div class="time" id="timer" aria-hidden="true">09:00</div>
+    <p id="caption" class="caption">До початку хвилини мовчання</p>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="flag" aria-hidden="true"><i></i><i></i></div>
+    <noscript><p class="caption">О 9:00 долучіться до хвилини мовчання. Для автоматичного відліку потрібен JavaScript.</p></noscript>
+  </div>
+</main>
+<script>
+'use strict';
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function localParts(date){return Object.fromEntries(fmt.formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));}
+function kyivNine(y,m,d){const goal=Date.UTC(y,m-1,d,9);let guess=goal;for(let i=0;i<4;i++){const p=localParts(new Date(guess));const diff=goal-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);if(!diff)break;guess+=diff;}return guess;}
+function state(now){const p=localParts(new Date(now));const today=kyivNine(p.year,p.month,p.day);if(now>=today&&now<today+60000)return {active:true,seconds:Math.ceil((today+60000-now)/1000)};const next=now<today?today:kyivNine(p.year,p.month,p.day+1);return {active:false,seconds:Math.max(0,Math.ceil((next-now)/1000))};}
+function clockText(s){return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');}
+const root=document.getElementById('memory'),timer=document.getElementById('timer'),caption=document.getElementById('caption'),message=document.getElementById('message'),bar=document.getElementById('bar');
+const preview=new URLSearchParams(location.search).get('preview')==='1';
+const previewEnd=preview?Date.now()+60000:0;
+if(preview)document.getElementById('demo').hidden=false;
+let last=null;
+function render(){const now=Date.now();const current=preview&&now<previewEnd?{active:true,seconds:Math.ceil((previewEnd-now)/1000)}:state(now);
+  if(last!==current.active){last=current.active;root.classList.toggle('active',current.active);message.textContent=current.active?'Зупинімося на хвилину. Пам’ятаємо кожного, чиє життя забрала російська агресія проти України.':'Вшановуємо пам’ять усіх, чиє життя забрала російська агресія проти України.';caption.textContent=current.active?'До завершення хвилини мовчання':'До початку хвилини мовчання';}
+  timer.textContent=current.active?'00:'+String(current.seconds).padStart(2,'0'):clockText(current.seconds);
+  if(current.active&&current.seconds===60)timer.textContent='01:00';
+  bar.style.transform='scaleX('+current.seconds/60+')';
+}
+render();setInterval(render,250);document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);window.addEventListener('focus',render);
+</script>
+</body>
+</html>
