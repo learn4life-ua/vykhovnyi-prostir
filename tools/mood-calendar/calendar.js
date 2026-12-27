@@ -3,6 +3,19 @@
 const START='2026-12-24', END='2027-12-31', UNIT=86400000;
 const DATA=window.MOOD_CARDS_DATA;
 const revisedArt=new Set(["f24","ua_extra_lantern","d20270226","d20270503","d20270509","d20270518","d20270624","d20270628","d20270810","d20270930","d20271231"]);
+// Vertical position of the new artwork in wide previews and PNG cards (0 = top, 1 = bottom).
+const artPosition={
+ winter_nature:0.2,d20270122:0.5,
+ ua_spring_ceramic:0.5,ua_spring_rain:0.5,ua_spring_cottage:0.5,ua_spring_snowdrops:0.5,spring_rest:0.08,
+ ua_spring_orchard:0.5,ua_spring_lilac:0.5,d20270420:0.6,d20270421:0.12,d20270513:0.5,
+ ua_summer_mallows:0.66,summer_reflect:0.7,summer_nature:0.55,d20270625:0.5,
+ d20270701:0.5,d20270706:0.34,ua_summer_cycling:0.7,d20270715:0.5,d20270824:0.05,d20270827:0.62,
+ d20270901:0.5,ua_autumn_apples:0.1,ua_autumn_rain:0.5,ua_autumn_reading:0.4,
+ ua_autumn_friends:0.5,ua_autumn_pond:0.5,autumn_people:0.2,ua_autumn_tea:0.48,
+ ua_autumn_harvest:0.4,ua_autumn_embroidery:0.4,autumn_nature:0.27,
+ d20271003:0.1,d20271117:0.22,d20271121:0.5,d20271128:0.74,
+ d20271203:0.55,d20271210:0.5,d20271214:0.17,d20271217:0.5,d20271224:0.32,d20271225:0.3
+};
 const params=new URLSearchParams(location.search);
 const embed=params.get('embed')==='1';
 const fullEmbed=params.get('embed')==='full';
@@ -37,7 +50,9 @@ function season(y,m){return y===2026?['святковий старт','festive']
 function getCard(iso){
  const d=parse(iso),m=d.getUTCMonth(),y=d.getUTCFullYear(),card=DATA[iso];
  if(!card||!/^[-a-zA-Z0-9_]+$/.test(card.art))throw Error('Неповна картка: '+iso);
- return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp'+(card.art==='d20271231'?'?v=20261223-5':revisedArt.has(card.art)?'?v=20261223-4':''),palette:palettes[card.palette]||palettes[season(y,m)[1]]};
+ const focusY=artPosition[card.art];
+ const version=focusY!==undefined?'?v=20261227-art':card.art==='d20271231'?'?v=20261223-5':revisedArt.has(card.art)?'?v=20261223-4':'';
+ return {...card,iso,day:d.getUTCDate(),year:y,month:gen[m],weekday:weekdays[d.getUTCDay()],image:'art/'+card.art+'.webp'+version,focusY:focusY??0.5,palette:palettes[card.palette]||palettes[season(y,m)[1]]};
 }
 const formatterDate=iso=>{const d=parse(iso);return d.getUTCDate()+' '+gen[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const preview=params.get('preview');
@@ -53,7 +68,7 @@ function renderLeaf(el,iso){
  el.style.setProperty('--accent',c.palette.accent);el.style.setProperty('--grad-1',c.palette.g1);el.style.setProperty('--grad-2',c.palette.g2);el.style.setProperty('--grad-3',c.palette.g3);
  const safe=escape,mark='<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
  const counter=c.year===2026?'Святкова картка '+(c.day-23)+' із 8':'День '+(Math.round((parse(c.iso)-parse('2027-01-01'))/UNIT)+1)+' із 365';
- el.innerHTML=`<div class="art"><img src="${safe(c.image)}" alt="" loading="lazy" decoding="async" width="640" height="450"></div>
+ el.innerHTML=`<div class="art"><img src="${safe(c.image)}" style="object-position:50% ${c.focusY*100}%" alt="" loading="lazy" decoding="async" width="640" height="450"></div>
  <div class="page-lower"><div class="glass"><div class="row"><div class="date"><span class="day">${c.day}</span><span class="month">${safe(c.month)}</span><span class="weekday">${safe(c.weekday)} · ${c.year}</span></div><p class="quote">${safe(c.quote)}</p></div><div class="little"><b>${safe(c.actionLabel||'Маленька радість дня')}</b><span>${safe(c.action)}</span></div><div class="footbrand"><span class="footbrand-left">${mark}<span>Цифровий виховний простір</span></span><span class="card-badge">${safe(c.badge||counter)}</span></div></div></div>`;
  const img=el.querySelector('img');img?.addEventListener('error',()=>{img.hidden=true;},{once:true});
 }
@@ -140,9 +155,9 @@ function wrap(ctx,text,max){
 }
 let exportFont='Arial, sans-serif';
 function fit(ctx,text,max,size,rows,weight=700){let lines;do{ctx.font=weight+' '+size+'px '+exportFont;lines=wrap(ctx,text,max);if(lines.length<=rows||size<=24)break;size-=2;}while(true);return {size,lines};}
-function drawCover(ctx,img,x,y,w,h){
+function drawCover(ctx,img,x,y,w,h,focusY=0.5){
  const ratio=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=w/ratio,sh=h/ratio;
- ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);
+ ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)*focusY,sw,sh,x,y,w,h);
 }
 function image(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
 function closeSaveOptions(){
@@ -165,7 +180,7 @@ function cardBackground(ctx,c,w,h,y=0){
 function drawCard(ctx,c,artwork,previewMode){
  ctx.fillStyle='#203740';ctx.fillRect(0,0,1080,1350);
  ctx.textAlign='center';ctx.fillStyle='#f6f9f8';exportText(ctx,700,25);ctx.fillText('Календар теплих моментів • '+c.year,540,46);ctx.textAlign='left';
- drawCover(ctx,artwork,0,72,1080,600);
+ drawCover(ctx,artwork,0,72,1080,600,c.focusY);
  ctx.fillStyle=cardBackground(ctx,c,1080,678,672);ctx.fillRect(0,672,1080,678);
  fillRounded(ctx,38,701,1004,613,28,'#f7f5ef');
  ctx.fillStyle=c.palette.accent;exportText(ctx,700,126);ctx.fillText(String(c.day),77,850);
