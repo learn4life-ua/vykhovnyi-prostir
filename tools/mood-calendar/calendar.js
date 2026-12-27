@@ -312,6 +312,8 @@ for(const id of monthIds){
 $('previewNote').hidden=!isPreview;
 $('fullLink').hidden=!embed;
 setView(state.currentISO);renderAll();
+// A shared card should be readable immediately, even below the tall mobile header.
+if(hasLinkedDay&&!embed&&!fullEmbed&&!location.hash)revealSelection('link',true);
 setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
 if(fullEmbed&&window.parent!==window){
  let old=0;
