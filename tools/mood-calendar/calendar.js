@@ -80,15 +80,10 @@ function renderControls(){
  $('tearBtn').disabled=state.busy||!hasNext;
  $('tearBtn').textContent=hasNext?'Відірвати аркуш ↘':'Останній аркуш';
  $('todayBtn').hidden=state.currentISO===state.lastISO;
- $('todayBtn').textContent=before?'До першої картки':state.todayISO>END?'До останньої картки':'Повернутися до сьогодні';
+ $('todayBtn').textContent=isPreview?'До початкової дати':before?'До першої картки':state.todayISO>END?'До останньої картки':'Повернутися до сьогодні';
  $('todayBtn').disabled=state.busy;
  $('copy').disabled=state.busy;$('download').disabled=state.busy||state.saving;
  if(state.busy)closeSaveOptions();
- const msg=$('previewNote');
- msg.hidden=!isPreview;
- msg.textContent=isPreview?'Демо-перегляд: '+formatterDate(preview):'';
- $('fullLink').hidden=!embed;
- if(embed&&isPreview)$('fullLink').href='./?preview='+preview;
 }
 function renderGrid(){
  const y=state.viewYear,m=state.viewMonth;
@@ -98,7 +93,7 @@ function renderGrid(){
  const offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,total=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  markup+='<span class="blank" aria-hidden="true"></span>'.repeat(offset);
  for(let day=1;day<=total;day++){
-  const iso=toISO(y,m,day),opened=realOpen(iso),selected=iso===state.currentISO,actual=iso===state.todayISO;
+  const iso=toISO(y,m,day),opened=realOpen(iso),selected=iso===state.currentISO,actual=!isPreview&&iso===state.todayISO;
   const label=escape(formatterDate(iso)+(!opened?', поза календарем':''));
   if(opened)markup+='<button type="button" data-iso="'+iso+'" aria-label="'+label+'" aria-pressed="'+selected+'" '+(actual?'aria-current="date" ':'')+'class="'+[selected?'current':'unlocked',actual?'is-today':''].filter(Boolean).join(' ')+'">'+day+'</button>';
   else markup+='<span class="locked" title="'+label+'">'+day+'</span>';
@@ -107,7 +102,12 @@ function renderGrid(){
  $('grid').querySelectorAll('button[data-iso]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.iso,false)));
 }
 function renderAll(){
- renderLeaf($('leafCurrent'),state.currentISO);renderControls();renderGrid();
+ renderLeaf($('leafCurrent'),state.currentISO);
+ if(isPreview){
+  $('previewNote').textContent='Демо-перегляд: '+formatterDate(state.currentISO);
+  if(embed)$('fullLink').href='./?preview='+state.currentISO;
+ }
+ renderControls();renderGrid();
 }
 function navigate(iso,tear=false){
  if(embed||state.busy||!realOpen(iso)||iso===state.currentISO)return;
@@ -260,6 +260,9 @@ if(!embed){
  if(fullEmbed)window.addEventListener('message',e=>{const d=e.data;if(e.origin!=='https://vykhovna.agrokoledg.poltava.ua'||e.source!==window.parent||!d||d.type!=='vykhovnyi-mood-calendar-width'||!Number.isFinite(d.width)||d.width<240||d.width>1800)return;parentWidth=Math.floor(d.width);document.body.style.setProperty('--embed-width',parentWidth+'px');document.body.classList.toggle('embed-narrow',parentWidth<=480);placeControls();});
 }
 if(!DATA||Object.keys(DATA).length!==373){notify('Поки не вдалося завантажити календар. Онови сторінку.');return;}
+$('previewNote').hidden=!isPreview;
+$('kyivNote').hidden=isPreview;
+$('fullLink').hidden=!embed;
 setView(state.currentISO);renderAll();
 setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
 if(fullEmbed&&window.parent!==window){
