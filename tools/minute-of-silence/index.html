@@ -10,7 +10,7 @@
 #memory{min-height:100vh;display:grid;place-items:center;padding:20px 22px;background:radial-gradient(ellipse at 50% 12%,#32464a 0,transparent 63%),#152731;text-align:center}
 .content{width:min(100%,760px);margin:auto;display:grid;justify-items:center;gap:10px}
 .label{margin:0;color:#cbd7d7;font-size:13px;font-weight:600;letter-spacing:.045em}
-.candle{width:45px;height:65px;color:#f2d28a;flex:none}
+.memory-flag{width:84px;height:56px;flex:none;box-shadow:0 4px 20px #0003}
 h1{margin:0;font-size:clamp(20px,4.2vw,32px);line-height:1.22;font-weight:700;letter-spacing:-.018em}
 .lead{margin:0;color:#dae2e0;font-size:clamp(14px,2.5vw,17px);max-width:580px}
 .time{font-variant-numeric:tabular-nums;font-size:clamp(30px,8vw,46px);line-height:1.06;font-weight:600;letter-spacing:.045em;color:#f2d28a;margin:3px 0}
@@ -21,22 +21,21 @@ h1{margin:0;font-size:clamp(20px,4.2vw,32px);line-height:1.22;font-weight:700;le
 .flag{display:flex;width:46px;height:5px;margin-top:3px}.flag i{width:50%;background:#668dce}.flag i+i{background:#e9c75f}
 .demo{font-size:12px;color:#f2d28a;border:1px solid #f2d28a66;padding:3px 9px;margin:0}
 [hidden]{display:none!important}
-@media(max-width:420px){#memory{padding:18px 12px}.content{gap:8px}.candle{width:36px;height:52px}}
-@media(max-height:350px){#memory{padding:12px 14px}.content{gap:6px}.candle{width:34px;height:48px}.time{font-size:32px}}
+@media(max-width:420px){#memory{padding:18px 12px}.content{gap:8px}.memory-flag{width:72px;height:48px}}
+@media(max-height:350px){#memory{padding:12px 14px}.content{gap:6px}.memory-flag{width:66px;height:44px}.time{font-size:32px}}
 </style>
 </head>
 <body>
 <main id="memory">
   <div class="content">
     <p class="demo" id="demo" hidden>Демонстраційний режим</p>
-    <svg class="candle" viewBox="0 0 48 72" aria-hidden="true" fill="none"><path d="M24 4c8 11 13 17 10 24-2 6-10 10-17 5-10-7-4-17 3-23 1 6 3 7 4 8 1-5 2-9 0-14Z" fill="#f0c879"/><path d="M24 22c5 6 6 9 3 12-2 2-7 0-7-4 0-2 2-5 4-8Z" fill="#fff1c8"/><path d="M24 35v6" stroke="#f3e5c3" stroke-width="2"/><rect x="12" y="42" width="24" height="25" rx="3" fill="#e4d3af"/><path d="M8 68h32" stroke="#bdb19a" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="memory-flag" viewBox="0 0 90 60" role="img" aria-label="Державний прапор України"><rect width="90" height="30" fill="#0057B7"/><rect y="30" width="90" height="30" fill="#FFDD00"/></svg>
     <p class="label">Щодня о 09:00 · за часом Києва</p>
     <h1>Загальнонаціональна хвилина мовчання</h1>
     <p id="message" class="lead" role="status">Вшановуємо пам’ять усіх, чиє життя забрала російська агресія проти України.</p>
     <div class="time" id="timer" aria-hidden="true">09:00</div>
     <p id="caption" class="caption">До початку хвилини мовчання</p>
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-    <div class="flag" aria-hidden="true"><i></i><i></i></div>
     <noscript><p class="caption">О 9:00 долучіться до хвилини мовчання. Для автоматичного відліку потрібен JavaScript.</p></noscript>
   </div>
 </main>
